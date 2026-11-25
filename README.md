@@ -13,7 +13,7 @@ Cookie banners promise a choice. Research on ~100,000 sites found that more than
 - ✋ **Global Privacy Control:** sends the legally recognized opt-out signal (on by default).
 - 🔒 **Local-only:** no servers, no accounts, no analytics. The extension makes no network requests of its own.
 
-Works in **Chrome, Edge, Brave, Opera, Vivaldi** (Chromium 111+) and **Firefox 128+** (desktop and Android). Not available for Safari: Safari doesn't let extensions observe network requests.
+Works in **Chrome, Edge, Brave, Opera, Vivaldi** (Chromium 111+) and **Firefox 140+** (desktop; Android 142+). Not available for Safari: Safari doesn't let extensions observe network requests.
 
 ## Install (developer mode, before store approval)
 - **Chrome / Edge / Brave:** open `chrome://extensions` (Edge: `edge://extensions`) → turn on **Developer mode** → **Load unpacked** → choose `dist/chrome` (Edge: `dist/edge`).
