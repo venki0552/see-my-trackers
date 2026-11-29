@@ -23,7 +23,9 @@ const PLATFORMS = [
   { kind: 'c15t', source: 'c15t', stored: true },
   { kind: 'shopify', source: 'shopify', stored: false },
   { kind: 'gcm', source: 'gcm', stored: false },
+  { kind: 'gcmrepeat', source: 'gcm', stored: false },
   { kind: 'gcmreload', source: 'gcm', stored: false },
+  { kind: 'gcmforge', source: 'gcm', stored: false },
   { kind: 'uet', source: 'uet', stored: false },
 ].filter((p) => !ONLY || ONLY.includes(p.kind));
 
@@ -89,6 +91,24 @@ try {
     } catch (e) {
       failures.push(p.kind);
       console.error(`FAIL ${p.kind}: ${e.message}`);
+    }
+    await page.close().catch(() => {});
+  }
+
+  // A page cannot backdate a receipt by claiming its choice "was already stored at page start".
+  if (!ONLY || ONLY.includes('forgeatload')) {
+    const host = 'forgeatload-fixture.com';
+    const page = await browser.newPage();
+    try {
+      await page.goto(`http://${host}/`, { waitUntil: 'domcontentloaded', timeout: 20000 });
+      await sleep(2800);
+      const rep = await report(host);
+      assert.ok(p161(rep, 'pre_choice')?.requests >= 1, 'tracker fired before the forged claim stays "before any choice"');
+      assert.equal(p161(rep, 'after_reject'), undefined, 'a forged "stored at page start" claim does not relabel earlier requests');
+      console.log('PASS forgeatload');
+    } catch (e) {
+      failures.push('forgeatload');
+      console.error(`FAIL forgeatload: ${e.message}`);
     }
     await page.close().catch(() => {});
   }

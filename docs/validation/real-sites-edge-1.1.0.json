@@ -1,5 +1,5 @@
 {
-  "when": "2026-11-29T22:26:02.642Z",
+  "when": "2026-11-29T22:51:26.058Z",
   "browser": "Edg/158.0.4370.45",
   "results": [
     {
@@ -17,7 +17,7 @@
         "afterRejectTrackingOrgs": 9,
         "preChoiceTrackingOrgs": 1,
         "trackingOrgs": 9,
-        "thirdPartyOrgs": 15
+        "thirdPartyOrgs": 16
       },
       "findings": [
         "R1",
@@ -53,7 +53,7 @@
         "Yahoo"
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 230
+      "requestsSeenByPuppeteer": 219
     },
     {
       "site": "bbc.com",
@@ -68,26 +68,30 @@
       ],
       "receipt": "rejected (gpp)",
       "counts": {
-        "afterRejectTrackingOrgs": 5,
+        "afterRejectTrackingOrgs": 8,
         "preChoiceTrackingOrgs": 1,
-        "trackingOrgs": 5,
-        "thirdPartyOrgs": 13
+        "trackingOrgs": 8,
+        "thirdPartyOrgs": 17
       },
       "findings": [
         "R1",
         "R2",
         "R3",
         "R4",
+        "R5",
         "R6"
       ],
       "afterRejectOrgs": [
         "Cxense",
         "DoubleVerify",
         "Google",
+        "Kantar Group",
+        "Outbrain",
+        "Perion",
         "Piano Software",
         "SpeedCurve"
       ],
-      "verifiedAfterReject": 5,
+      "verifiedAfterReject": 8,
       "preChoiceOrgs": [
         "Piano Software"
       ],
@@ -95,11 +99,14 @@
         "Cxense",
         "DoubleVerify",
         "Google",
+        "Kantar Group",
+        "Outbrain",
+        "Perion",
         "Piano Software",
         "SpeedCurve"
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 178
+      "requestsSeenByPuppeteer": 287
     },
     {
       "site": "reuters.com",
@@ -153,7 +160,7 @@
         "tisoomi"
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 82
+      "requestsSeenByPuppeteer": 81
     },
     {
       "site": "lemonde.fr",
@@ -184,7 +191,7 @@
         "Magnite"
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 60
+      "requestsSeenByPuppeteer": 59
     },
     {
       "site": "cnn.com",
@@ -221,7 +228,7 @@
         "Integral Ad Science"
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 259
+      "requestsSeenByPuppeteer": 240
     },
     {
       "site": "forbes.com",
@@ -230,21 +237,166 @@
       "rejectMethod2": null,
       "choiceVia": null,
       "url": "https://www.forbes.com/",
-      "cmp": [],
+      "cmp": [
+        "tcf"
+      ],
       "receipt": null,
       "counts": {
         "afterRejectTrackingOrgs": 0,
-        "preChoiceTrackingOrgs": 0,
-        "trackingOrgs": 0,
-        "thirdPartyOrgs": 1
+        "preChoiceTrackingOrgs": 69,
+        "trackingOrgs": 69,
+        "thirdPartyOrgs": 86
       },
-      "findings": [],
+      "findings": [
+        "R6",
+        "R9"
+      ],
       "afterRejectOrgs": [],
       "verifiedAfterReject": 0,
-      "preChoiceOrgs": [],
-      "trackingOrgs": [],
+      "preChoiceOrgs": [
+        "33Across",
+        "Adform",
+        "Adobe",
+        "Adot",
+        "AdRoll",
+        "Amazon",
+        "Beeswax",
+        "BlueConic",
+        "Bombora",
+        "Brand Metrics",
+        "Centro",
+        "ChartBeat",
+        "Cint",
+        "comScore, Inc.",
+        "Conversant",
+        "Crimtan",
+        "Criteo",
+        "DataDome",
+        "Deep Intent",
+        "Demandbase",
+        "DoubleVerify",
+        "Equativ",
+        "Eyeota",
+        "Google",
+        "ID5 Technology",
+        "illumin",
+        "Improve Digital",
+        "Index Exchange, Inc.",
+        "Integral Ad Science",
+        "Intimate Merger",
+        "Kargo",
+        "LiveRamp",
+        "LoopMe",
+        "Lotame",
+        "Magnite",
+        "Media.net",
+        "MediaMath, Inc.",
+        "Meta",
+        "Microsoft",
+        "Nativo",
+        "Nexxen",
+        "OneTag",
+        "Open Web",
+        "OpenX Software Ltd.",
+        "Outbrain",
+        "ProSiebenSat.1 Media",
+        "PubMatic, Inc.",
+        "PulsePoint, Inc.",
+        "Qualtrics",
+        "Quantcast",
+        "reddit",
+        "Roqad",
+        "RTB House",
+        "SecuredVisit",
+        "Seedtag Advertising",
+        "Sharethrough, Inc",
+        "Simpli.fi",
+        "Singtel",
+        "Sovrn Holdings Inc",
+        "SpeedCurve",
+        "StackAdapt",
+        "syncingbridge.com",
+        "The Trade Desk",
+        "TripleLift, Inc.",
+        "Verve Group",
+        "Viant",
+        "WP",
+        "X Corp.",
+        "Yahoo"
+      ],
+      "trackingOrgs": [
+        "33Across",
+        "Adform",
+        "Adobe",
+        "Adot",
+        "AdRoll",
+        "Amazon",
+        "Beeswax",
+        "BlueConic",
+        "Bombora",
+        "Brand Metrics",
+        "Centro",
+        "ChartBeat",
+        "Cint",
+        "comScore, Inc.",
+        "Conversant",
+        "Crimtan",
+        "Criteo",
+        "DataDome",
+        "Deep Intent",
+        "Demandbase",
+        "DoubleVerify",
+        "Equativ",
+        "Eyeota",
+        "Google",
+        "ID5 Technology",
+        "illumin",
+        "Improve Digital",
+        "Index Exchange, Inc.",
+        "Integral Ad Science",
+        "Intimate Merger",
+        "Kargo",
+        "LiveRamp",
+        "LoopMe",
+        "Lotame",
+        "Magnite",
+        "Media.net",
+        "MediaMath, Inc.",
+        "Meta",
+        "Microsoft",
+        "Nativo",
+        "Nexxen",
+        "OneTag",
+        "Open Web",
+        "OpenX Software Ltd.",
+        "Outbrain",
+        "ProSiebenSat.1 Media",
+        "PubMatic, Inc.",
+        "PulsePoint, Inc.",
+        "Qualtrics",
+        "Quantcast",
+        "reddit",
+        "Roqad",
+        "RTB House",
+        "SecuredVisit",
+        "Seedtag Advertising",
+        "Sharethrough, Inc",
+        "Simpli.fi",
+        "Singtel",
+        "Sovrn Holdings Inc",
+        "SpeedCurve",
+        "StackAdapt",
+        "syncingbridge.com",
+        "The Trade Desk",
+        "TripleLift, Inc.",
+        "Verve Group",
+        "Viant",
+        "WP",
+        "X Corp.",
+        "Yahoo"
+      ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 15
+      "requestsSeenByPuppeteer": 619
     },
     {
       "site": "independent.co.uk",
@@ -261,9 +413,9 @@
       "receipt": null,
       "counts": {
         "afterRejectTrackingOrgs": 0,
-        "preChoiceTrackingOrgs": 61,
-        "trackingOrgs": 61,
-        "thirdPartyOrgs": 80
+        "preChoiceTrackingOrgs": 58,
+        "trackingOrgs": 58,
+        "thirdPartyOrgs": 77
       },
       "findings": [
         "R6",
@@ -274,18 +426,15 @@
       "preChoiceOrgs": [
         "33Across",
         "Adform",
-        "Adobe",
         "AlmondNet",
         "Amazon",
         "Anonymised",
         "Beeswax",
-        "Blis",
         "Bombora",
         "Captify",
         "Centro",
         "ChartBeat",
         "Cloudflare",
-        "Comcast",
         "comScore, Inc.",
         "Conversant",
         "Crazy Egg",
@@ -301,17 +450,19 @@
         "illumin",
         "Improve Digital",
         "Index Exchange, Inc.",
-        "Kargo",
         "LiveIntent",
         "LiveRamp",
         "LoopMe",
         "Lotame",
         "Magnite",
+        "Media.net",
         "Meta",
         "Microsoft",
         "Mixpanel",
+        "Monet Engine",
         "Nexx360",
         "Nexxen",
+        "Nielsen",
         "OneTag",
         "OpenX Software Ltd.",
         "Outbrain",
@@ -319,9 +470,7 @@
         "Permutive",
         "PubMatic, Inc.",
         "pubstack",
-        "PulsePoint, Inc.",
         "RTB House",
-        "SecuredVisit",
         "Seedtag Advertising",
         "Sharethrough, Inc",
         "Sovrn Holdings Inc",
@@ -337,18 +486,15 @@
       "trackingOrgs": [
         "33Across",
         "Adform",
-        "Adobe",
         "AlmondNet",
         "Amazon",
         "Anonymised",
         "Beeswax",
-        "Blis",
         "Bombora",
         "Captify",
         "Centro",
         "ChartBeat",
         "Cloudflare",
-        "Comcast",
         "comScore, Inc.",
         "Conversant",
         "Crazy Egg",
@@ -364,17 +510,19 @@
         "illumin",
         "Improve Digital",
         "Index Exchange, Inc.",
-        "Kargo",
         "LiveIntent",
         "LiveRamp",
         "LoopMe",
         "Lotame",
         "Magnite",
+        "Media.net",
         "Meta",
         "Microsoft",
         "Mixpanel",
+        "Monet Engine",
         "Nexx360",
         "Nexxen",
+        "Nielsen",
         "OneTag",
         "OpenX Software Ltd.",
         "Outbrain",
@@ -382,9 +530,7 @@
         "Permutive",
         "PubMatic, Inc.",
         "pubstack",
-        "PulsePoint, Inc.",
         "RTB House",
-        "SecuredVisit",
         "Seedtag Advertising",
         "Sharethrough, Inc",
         "Sovrn Holdings Inc",
@@ -398,7 +544,7 @@
         "Yieldmo, Inc."
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 452
+      "requestsSeenByPuppeteer": 430
     },
     {
       "site": "dailymail.co.uk",
@@ -419,8 +565,8 @@
       "counts": {
         "afterRejectTrackingOrgs": 0,
         "preChoiceTrackingOrgs": 0,
-        "trackingOrgs": 11,
-        "thirdPartyOrgs": 23
+        "trackingOrgs": 10,
+        "thirdPartyOrgs": 21
       },
       "findings": [
         "R6"
@@ -433,7 +579,6 @@
         "Amplitude",
         "AppsFlyer",
         "Assertive Yield",
-        "Criteo",
         "DoubleVerify",
         "Google",
         "Integral Ad Science",
@@ -442,7 +587,7 @@
         "Optable Technologies"
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 470
+      "requestsSeenByPuppeteer": 420
     },
     {
       "site": "elpais.com",
@@ -463,7 +608,6 @@
       },
       "findings": [
         "R1",
-        "R3",
         "R9"
       ],
       "afterRejectOrgs": [
@@ -487,7 +631,7 @@
         "Marfeel Solutions"
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 150
+      "requestsSeenByPuppeteer": 148
     },
     {
       "site": "corriere.it",
@@ -504,7 +648,7 @@
         "afterRejectTrackingOrgs": 0,
         "preChoiceTrackingOrgs": 17,
         "trackingOrgs": 17,
-        "thirdPartyOrgs": 34
+        "thirdPartyOrgs": 33
       },
       "findings": [
         "R6",
@@ -551,7 +695,7 @@
         "Tealium"
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 470
+      "requestsSeenByPuppeteer": 444
     },
     {
       "site": "imdb.com",
@@ -582,7 +726,7 @@
       "rejectMethod": null,
       "rejectMethod2": null,
       "choiceVia": null,
-      "url": "https://www.booking.com/?chal_t=1795991106186&force_referer=",
+      "url": "https://www.booking.com/?chal_t=1795992629500&force_referer=",
       "cmp": [
         "onetrust"
       ],
@@ -605,7 +749,7 @@
         "Google"
       ],
       "gcmDenied": false,
-      "requestsSeenByPuppeteer": 247
+      "requestsSeenByPuppeteer": 251
     },
     {
       "site": "stackoverflow.com",
@@ -618,18 +762,19 @@
         "gcm",
         "onetrust"
       ],
-      "receipt": "rejected (onetrust)",
+      "receipt": "rejected (gcm)",
       "counts": {
-        "afterRejectTrackingOrgs": 14,
+        "afterRejectTrackingOrgs": 13,
         "preChoiceTrackingOrgs": 3,
-        "trackingOrgs": 16,
-        "thirdPartyOrgs": 25
+        "trackingOrgs": 15,
+        "thirdPartyOrgs": 22
       },
       "findings": [
         "R1",
         "R10",
         "R2",
         "R3",
+        "R4",
         "R5",
         "R6",
         "R9"
@@ -637,7 +782,6 @@
       "afterRejectOrgs": [
         "Conversant",
         "Criteo",
-        "DoubleVerify",
         "Equativ",
         "Google",
         "Index Exchange, Inc.",
@@ -661,7 +805,6 @@
         "Automattic",
         "Conversant",
         "Criteo",
-        "DoubleVerify",
         "Equativ",
         "Google",
         "Index Exchange, Inc.",
@@ -675,7 +818,7 @@
         "TripleLift, Inc."
       ],
       "gcmDenied": true,
-      "requestsSeenByPuppeteer": 318
+      "requestsSeenByPuppeteer": 313
     },
     {
       "site": "nytimes.com",
@@ -704,7 +847,7 @@
   "topCompanies": [
     {
       "org": "Google",
-      "sites": 10,
+      "sites": 11,
       "afterRejectSites": 3
     },
     {
@@ -713,27 +856,32 @@
       "afterRejectSites": 2
     },
     {
-      "org": "DoubleVerify",
-      "sites": 4,
-      "afterRejectSites": 2
-    },
-    {
-      "org": "dv.tech",
-      "sites": 4,
-      "afterRejectSites": 2
-    },
-    {
       "org": "OpenX Software Ltd.",
-      "sites": 4,
+      "sites": 5,
       "afterRejectSites": 2
     },
     {
       "org": "PubMatic, Inc.",
-      "sites": 4,
+      "sites": 5,
       "afterRejectSites": 2
     },
     {
       "org": "Magnite",
+      "sites": 6,
+      "afterRejectSites": 1
+    },
+    {
+      "org": "DoubleVerify",
+      "sites": 5,
+      "afterRejectSites": 1
+    },
+    {
+      "org": "dv.tech",
+      "sites": 5,
+      "afterRejectSites": 1
+    },
+    {
+      "org": "Microsoft",
       "sites": 5,
       "afterRejectSites": 1
     },
@@ -743,38 +891,33 @@
       "afterRejectSites": 1
     },
     {
-      "org": "Microsoft",
+      "org": "Conversant",
       "sites": 4,
       "afterRejectSites": 1
     },
     {
-      "org": "Conversant",
-      "sites": 3,
-      "afterRejectSites": 1
-    },
-    {
       "org": "Equativ",
-      "sites": 3,
-      "afterRejectSites": 1
-    },
-    {
-      "org": "webcontentassessor.com",
-      "sites": 3,
+      "sites": 4,
       "afterRejectSites": 1
     },
     {
       "org": "ID5 Technology",
-      "sites": 3,
+      "sites": 4,
       "afterRejectSites": 1
     },
     {
       "org": "Index Exchange, Inc.",
-      "sites": 3,
+      "sites": 4,
       "afterRejectSites": 1
     },
     {
-      "org": "Kargo",
-      "sites": 3,
+      "org": "Lotame",
+      "sites": 4,
+      "afterRejectSites": 1
+    },
+    {
+      "org": "Outbrain",
+      "sites": 4,
       "afterRejectSites": 1
     }
   ]

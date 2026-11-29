@@ -110,9 +110,8 @@
   let dlIndex = 0;
 
   // Consent Mode signals (Google, Microsoft) are also sent by the site itself, so the background counts
-  // them as the user's choice only when they follow an interaction, which is reported from here.
-  let lastInteractSent = 0;
-  let interactsSent = 0;
+  // them as the user's choice only when they follow a real interaction. The isolated-world relay
+  // reports those; this script cannot, because the page could imitate it.
   let uetIndex = 0;
   let lastUet = '';
 
@@ -135,9 +134,11 @@
     // Microsoft UET consent mode: uetq is a flat queue until bat.js loads, then an object holding the state.
     try {
       const u = w.uetq;
-      const emitUet = (kind: string, adStorage: unknown) => {
+      // A queue entry is an event: each one is reported (see the note at the "flush" listener).
+      // The object only shows the current state, so it is reported when that state changes.
+      const emitUet = (kind: string, adStorage: unknown, isEvent: boolean) => {
         const key = `${kind}|${String(adStorage)}`;
-        if (key === lastUet) return; // report a state once, so it is judged against the interactions of that moment
+        if (!isEvent && key === lastUet) return;
         lastUet = key;
         cmp('uet');
         emitConsent({ type: 'uet', kind, adStorage: String(adStorage) });
@@ -146,12 +147,12 @@
         for (; uetIndex < u.length; uetIndex++) {
           if (u[uetIndex] === 'consent' && (u[uetIndex + 1] === 'default' || u[uetIndex + 1] === 'update')) {
             const arg = u[uetIndex + 2];
-            if (arg && typeof arg === 'object') emitUet(u[uetIndex + 1], arg.ad_storage);
+            if (arg && typeof arg === 'object') emitUet(u[uetIndex + 1], arg.ad_storage, true);
           }
         }
       } else if (u && typeof u === 'object') {
         const c = u.uetConfig?.consent;
-        if (c && c.enabled === true) emitUet(c.adStorageUpdated === true ? 'update' : 'default', c.adStorageAllowed === false ? 'denied' : 'granted');
+        if (c && c.enabled === true) emitUet(c.adStorageUpdated === true ? 'update' : 'default', c.adStorageAllowed === false ? 'denied' : 'granted', false);
       }
     } catch { /* ignore */ }
   }
@@ -171,19 +172,6 @@
     try { const v = window.localStorage.getItem(key); return typeof v === 'string' ? v.slice(0, MAX_STORED) : null; } catch { return null; }
   };
   const storedValue = (name: string): string | null => cookieValue(name) ?? storageValue(name);
-  // What was already stored at document_start, before any page script ran: a choice still unchanged
-  // from then was made on an earlier visit. Kept in memory only, to compare against later reads.
-  const cookiesAtLoad = (() => { try { return String(document.cookie); } catch { return ''; } })();
-  const storageAtLoad: Record<string, string | null> = {};
-  for (const key of ['cc_cookie', 'klaro', 'c15t']) storageAtLoad[key] = storageValue(key);
-  const storedAtLoad = (name: string): string | null => {
-    for (const part of cookiesAtLoad.split(';')) {
-      const i = part.indexOf('=');
-      if (i > 0 && part.slice(0, i).trim() === name) return part.slice(i + 1).trim().slice(0, MAX_STORED);
-    }
-    return storageAtLoad[name] ?? null;
-  };
-  const unchangedSinceLoad = (name: string, value: string | null): boolean => value !== null && storedAtLoad(name) === value;
   const shortName = (v: unknown, fallback: string): string => (typeof v === 'string' && v.length > 0 && v.length <= 60 ? v : fallback);
   const stringList = (xs: unknown): string[] => (Array.isArray(xs) ? xs.filter((x) => typeof x === 'string').slice(0, 50).map((x) => String(x).slice(0, 60)) : []);
 
@@ -191,7 +179,8 @@
    * Read on the normal polling schedule, not at document_start: the page's own library config (which
    * services are required, which need no consent) is needed to read a stored choice correctly.
    * Until that library is there, a stored value is held back for a few seconds rather than reported
-   * in a form that may turn out wrong. `atLoad` tells the background that the choice predates this page.
+   * in a form that may turn out wrong. `storedName` lets the relay check, in its own world, whether that
+   * value was already there when the page started (a returning visitor's choice).
    */
   const libraryWait = () => { try { return performance.now() < 4000; } catch { return false; } };
   function pollStored() {
@@ -202,11 +191,10 @@
         cmp('cookieconsent');
         const prefs = cc.getUserPreferences() ?? {};
         emitConsent({ type: 'cookieconsent', valid: cc.validConsent() === true, acceptType: String(prefs.acceptType ?? ''),
-          accepted: stringList(prefs.acceptedCategories), rejected: stringList(prefs.rejectedCategories),
-          atLoad: unchangedSinceLoad('cc_cookie', storedValue('cc_cookie')) });
+          accepted: stringList(prefs.acceptedCategories), rejected: stringList(prefs.rejectedCategories), storedName: 'cc_cookie' });
       } else {
         const stored = storedValue('cc_cookie');
-        if (stored) { cmp('cookieconsent'); if (!libraryWait()) emitConsent({ type: 'cookieconsent', stored, atLoad: unchangedSinceLoad('cc_cookie', stored) }); }
+        if (stored) { cmp('cookieconsent'); if (!libraryWait()) emitConsent({ type: 'cookieconsent', stored, storedName: 'cc_cookie' }); }
       }
     } catch { /* ignore */ }
     // Klaro
@@ -222,11 +210,10 @@
       }
       const name = shortName(cfg?.storageName ?? cfg?.cookieName, 'klaro');
       const stored = storedValue(name);
-      const atLoad = unchangedSinceLoad(name, stored);
       if (w.klaro || stored) cmp('klaro');
       if (stored && (cfg || !libraryWait())) {
         const required = Array.isArray(cfg?.services) ? cfg.services.filter((sv: any) => sv && sv.required === true).map((sv: any) => sv.name) : [];
-        emitConsent({ type: 'klaro', stored, required: stringList(required), atLoad });
+        emitConsent({ type: 'klaro', stored, required: stringList(required), storedName: name });
       }
     } catch { /* ignore */ }
     // tarteaucitron
@@ -234,19 +221,18 @@
       const tac = w.tarteaucitron;
       const name = shortName(tac?.parameters?.cookieName, 'tarteaucitron');
       const stored = cookieValue(name);
-      const atLoad = unchangedSinceLoad(name, stored);
       const tacLoaded = !!(tac && typeof tac === 'object' && tac.parameters);
       if (tacLoaded || stored) cmp('tarteaucitron');
       if (stored && (tacLoaded || !libraryWait())) {
         const svc = tac?.services;
         const noConsentNeeded = svc && typeof svc === 'object' ? Object.keys(svc).filter((k) => svc[k] && svc[k].needConsent === false) : [];
-        emitConsent({ type: 'tarteaucitron', stored, noConsentNeeded: stringList(noConsentNeeded), atLoad });
+        emitConsent({ type: 'tarteaucitron', stored, noConsentNeeded: stringList(noConsentNeeded), storedName: name });
       }
     } catch { /* ignore */ }
     // c15t (bundled into the site's own code, so there is no page global to read)
     try {
       const stored = storedValue('c15t');
-      if (stored) { cmp('c15t'); emitConsent({ type: 'c15t', stored, atLoad: unchangedSinceLoad('c15t', stored) }); }
+      if (stored) { cmp('c15t'); emitConsent({ type: 'c15t', stored, storedName: 'c15t' }); }
     } catch { /* ignore */ }
   }
 
@@ -349,11 +335,16 @@
   const schedule = [300, 800, 1500, 2500, 4000, 6000, 9000, 13000, 20000, 30000, 45000, 60000];
   for (const ms of schedule) setTimeout(pollOnce, ms);
   let burst: ReturnType<typeof setTimeout>[] = [];
-  const onInteract = () => {
-    // Whatever the site had already sent before this interaction was not caused by it: report that first.
+  // The relay asks for this just before it reports a real interaction, so that whatever the site had
+  // already sent is reported first and not credited to that interaction.
+  // After it, an update identical to one the site sent earlier by itself must be reported again: the
+  // visitor's reject often repeats the "denied" the site had already sent on load (cookieyes.com).
+  document.addEventListener(TAG + 'flush', () => {
     pollConsentModes();
-    const t = Date.now();
-    if (t - lastInteractSent > 5000 && interactsSent < 40) { lastInteractSent = t; interactsSent++; send('interact', {}); }
+    delete last.gcm;
+    delete last.uet;
+  });
+  const onInteract = () => {
     for (const t of burst) clearTimeout(t);
     burst = [200, 700, 1500, 3000, 6000].map((ms) => setTimeout(pollOnce, ms));
   };

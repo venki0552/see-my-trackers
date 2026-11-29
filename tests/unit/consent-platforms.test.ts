@@ -262,3 +262,20 @@ test('an interaction carries over a reload of the same page (banners that reload
 test('clicking a link to another page does not make that page\'s automatic update a choice', () => {
   assert.equal(interactionApplies({ ts: 1000, url: 'https://shop.example/a' }, 2000, 'https://shop.example/b'), false);
 });
+
+// ---------- which receipt is shown when two sources record the same choice ----------
+import { currentReceipt } from '../../src/core/phase';
+const rc = (ts: number, source: ConsentReceipt['source'], choice: ConsentReceipt['choice']): ConsentReceipt =>
+  ({ site: 'shop.example', ts, source, choice, userActed: true, gpc: false });
+
+test('when a banner and Consent Mode record the same choice together, the banner is the one shown', () => {
+  assert.equal(currentReceipt([rc(1000, 'onetrust', 'rejected'), rc(1200, 'gcm', 'rejected')])?.source, 'onetrust');
+});
+
+test('a later different choice is shown, whatever its source', () => {
+  assert.equal(currentReceipt([rc(1000, 'onetrust', 'rejected'), rc(1200, 'gcm', 'accepted')])?.source, 'gcm');
+});
+
+test('the same choice recorded much later is its own receipt', () => {
+  assert.equal(currentReceipt([rc(1000, 'onetrust', 'rejected'), rc(900000, 'gcm', 'rejected')])?.source, 'gcm');
+});

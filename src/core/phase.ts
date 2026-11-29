@@ -1,4 +1,5 @@
 import type { ConsentReceipt, Phase } from './types';
+import { SOURCE_RANK } from './consent';
 
 /**
  * Phase of an event at time `ts` given the site's receipts (any order) and whether a consent
@@ -44,12 +45,22 @@ export function interactionApplies(last: { ts: number; url: string } | undefined
   return now - last.ts >= 0 && now - last.ts < INTERACTION_WINDOW_MS && bare(last.url) === bare(pageUrl);
 }
 
-/** Latest acted receipt (the user's current state on the site). */
+/**
+ * Latest acted receipt (the user's current state on the site). One click is often recorded by several
+ * sources within moments (the banner itself, then Consent Mode): among those that agree with the
+ * latest one, the highest-ranked source is shown, so the receipt names the banner the user used.
+ */
 export function currentReceipt(receipts: readonly ConsentReceipt[]): ConsentReceipt | null {
   let latest: ConsentReceipt | null = null;
   for (const r of receipts) if (r.userActed && (!latest || r.ts >= latest.ts)) latest = r;
-  return latest;
+  if (!latest) return null;
+  let shown = latest;
+  for (const r of receipts) {
+    if (r.userActed && r.choice === latest.choice && latest.ts - r.ts < SAME_CHOICE_WINDOW_MS && SOURCE_RANK[r.source] > SOURCE_RANK[shown.source]) shown = r;
+  }
+  return shown;
 }
+const SAME_CHOICE_WINDOW_MS = 10000;
 
 export const PHASE_LABEL: Record<Phase, string> = {
   after_reject: 'After you rejected',

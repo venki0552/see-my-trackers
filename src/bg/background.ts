@@ -303,7 +303,7 @@ api.runtime.onMessage.addListener((msg: Msg | PageMsg, sender, sendResponse) => 
   return true;
 });
 
-/** Last click or key press reported by each tab's top frame (see interactionApplies). */
+/** Last trusted click or key press reported by the relay in each tab's top frame (see interactionApplies). */
 const lastInteract = new Map<number, { ts: number; url: string }>();
 
 /** interactedAt: time of the click or key press that applies to this message, or null. */
@@ -332,8 +332,9 @@ async function handlePage(msg: PageMsg, sender: chrome.runtime.MessageSender, in
     void persistTab(tabId);
     if (!state.userActed) return;
     const s = await getSettings();
-    // The choice predates this page when it was already stored at page start, or when the click that
-    // made it came before a reload (banners that reload after a choice and replay it).
+    // The choice predates this page when it was already stored at page start (checked by the relay in
+    // the isolated world, not claimed by the page), or when the click that made it came before a
+    // reload (banners that reload after a choice and replay it).
     const atLoad = (msg.payload as { atLoad?: unknown } | null)?.atLoad === true;
     const beforeReload = interactedAt !== null && interactedAt < t.startedAt;
     const changed = await store.addReceipt({ ...state, site: t.site, ts: receiptTime(now, t.startedAt, atLoad || beforeReload), gpc: s.gpc });

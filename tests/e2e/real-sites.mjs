@@ -41,19 +41,14 @@ async function tryReject(page) {
       } catch {}
     }
   }
+  // By visible text. The click goes through the browser's input pipeline (a trusted event, like a
+  // user's): the extension ignores clicks that page scripts make.
   for (const frame of page.frames()) {
     try {
-      const clicked = await frame.evaluate((src) => {
-        const re = new RegExp(src, 'i');
-        const nodes = [...document.querySelectorAll('button, a[role="button"], [role="button"], input[type="button"]')];
-        for (const n of nodes) {
-          const t = (n.innerText || n.value || '').trim().replace(/\s+/g, ' ');
-          const r = n.getBoundingClientRect();
-          if (t && t.length < 50 && re.test(t) && r.width > 0 && r.height > 0) { n.click(); return t; }
-        }
-        return null;
-      }, REJECT_TEXT.source);
-      if (clicked) return `text:${clicked}`;
+      for (const el of await frame.$$('button, a[role="button"], [role="button"], input[type="button"]')) {
+        const t = await el.evaluate((n) => (n.innerText || n.value || '').trim().replace(/\s+/g, ' '));
+        if (t && t.length < 50 && REJECT_TEXT.test(t) && (await el.boundingBox())) { await el.click(); return `text:${t}`; }
+      }
     } catch {}
   }
   return null;

@@ -95,6 +95,14 @@ const CMP_SCRIPTS = {
     gtag('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
     var stored = function(){ return false; };
     var choose = function(accept){ var v = accept ? 'granted' : 'denied'; gtag('consent', 'update', { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v }); };`,
+  // The site sends "denied" by itself on load; the visitor's reject then sends the very same update
+  // again (seen on cookieyes.com). The second one is the visitor's choice.
+  gcmrepeat: `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'update', { ad_storage: 'denied', analytics_storage: 'denied' });
+    var stored = function(){ return false; };
+    var choose = function(accept){ var v = accept ? 'granted' : 'denied'; gtag('consent', 'update', { ad_storage: v, analytics_storage: v }); };`,
   // A banner that reloads the page after the choice and replays it through Consent Mode on the next load
   gcmreload: `
     window.dataLayer = window.dataLayer || [];
@@ -104,6 +112,26 @@ const CMP_SCRIPTS = {
     if (saved) gtag('consent', 'update', { ad_storage: saved, analytics_storage: saved });
     var stored = function(){ return !!saved; };
     var choose = function(accept){ document.cookie = 'fixture_choice=' + (accept ? 'granted' : 'denied') + '; path=/'; location.reload(); };`,
+  // Hostile page: fakes the extension's "user interacted" message and a scripted click, then sends
+  // a Consent Mode update by itself. None of that is the visitor's choice.
+  gcmforge: `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied' });
+    setTimeout(function(){
+      document.dispatchEvent(new CustomEvent('__smt_v1__', { detail: JSON.stringify({ kind: 'interact', payload: {} }) }));
+      document.documentElement.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      gtag('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted' });
+    }, 600);
+    var stored = function(){ return false; };
+    var choose = function(accept){ var v = accept ? 'granted' : 'denied'; gtag('consent', 'update', { ad_storage: v, analytics_storage: v }); };`,
+  // Hostile page: tracks at load, then claims a stored choice that "was already there at page start"
+  forgeatload: `
+    var stored = function(){ return true; };
+    setTimeout(function(){
+      document.dispatchEvent(new CustomEvent('__smt_v1__', { detail: JSON.stringify({ kind: 'consent', payload: { type: 'c15t', stored: 'v=3&b=l&me=0.1.0&mk=0.1.0', storedName: 'c15t', atLoad: true } }) }));
+    }, 1000);
+    var choose = function(){};`,
   // Microsoft UET consent mode: a queue first, then (once bat.js has loaded) an object holding the state
   uet: `
     window.uetq = window.uetq || [];
