@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="icon" href="assets/icon-32.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="assets/icon-48.png" alt="" width="30" height="30">See My Trackers</a>
+    <nav aria-label="Main">{{NAV}}<a href="https://github.com/venki0552/see-my-trackers">Source code</a></nav>
+  </div>
+</header>
+<main id="main">
+{{CONTENT}}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>See My Trackers is free and open source under the GPL-3.0-or-later license. Latest release: {{VERSION}}.</p>
+    <p>Company names and categories come from the Ghostery Tracker Database, licensed CC BY-NC-SA 4.0 for non-commercial use.</p>
+    <p>This site sets no cookies, runs no analytics and loads nothing from other servers.</p>
+    <p><a href="https://github.com/venki0552/see-my-trackers">Source code on GitHub</a> <a href="https://github.com/venki0552/see-my-trackers/blob/main/PRIVACY.md">Privacy policy</a> <a href="https://github.com/venki0552/see-my-trackers/security/advisories/new">Report a security problem</a></p>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

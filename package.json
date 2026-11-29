@@ -8,7 +8,8 @@
   "scripts": {
     "data": "node scripts/build-data.mjs",
     "build": "node scripts/build.mjs",
-    "test": "tsx --test tests/unit/*.test.ts",
+    "test": "tsx --test tests/unit/*.test.ts tests/unit/*.test.mjs",
+    "site": "node scripts/build-site.mjs",
     "typecheck": "tsc --noEmit",
     "package": "node scripts/package.mjs"
   },

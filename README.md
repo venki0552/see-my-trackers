@@ -2,6 +2,8 @@
 
 **See which companies your browser talks to after you click "Reject" on a cookie banner.**
 
+Website: **[venki0552.github.io/see-my-trackers](https://venki0552.github.io/see-my-trackers/)** (what it is, how to read it, install steps).
+
 Cookie banners promise a choice. A 2024 study of ~97,000 websites found that over 65% of sites offering an opt-out still collect data after you refuse (Bouhoula et al., USENIX Security 2024). See My Trackers lets you check this yourself on every site you visit, with evidence you can export.
 
 <img src="docs/images/popup.png" alt="See My Trackers popup" width="360">
@@ -84,6 +86,7 @@ npm test            # unit tests (node:test)
 npm run typecheck
 npm run build       # → dist/chrome, dist/edge, dist/firefox
 npm run package     # → release/*.zip (+ source zip for AMO review)
+npm run site        # → dist/site (the documentation website, published by GitHub Pages)
 ```
 End-to-end tests:
 ```bash

@@ -1,0 +1,73 @@
+<!--
+title: Install See My Trackers
+description: Download See My Trackers and add it to Chrome, Edge, Firefox or another Chromium browser in about a minute.
+-->
+<div class="wrap page-head">
+  <div class="prose">
+    <h1>Install</h1>
+    <p class="lede">See My Trackers is not on the Chrome Web Store, Edge Add-ons or Firefox Add-ons yet. Until it is, you download it and add it to your browser yourself.</p>
+    <p class="note">The downloads below are release {{VERSION}}, from the project’s <a href="https://github.com/venki0552/see-my-trackers/releases/latest">releases page on GitHub</a>.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap browsers">
+
+    <div class="browser" data-browser="chrome" id="chrome">
+      <p class="yours">This looks like your browser.</p>
+      <h2>Chrome, Brave, Opera, Vivaldi</h2>
+      <p>Works in any Chromium browser, version 111 or newer.</p>
+      <ol>
+        <li>Download the file and unzip it.</li>
+        <li>Open <code>chrome://extensions</code> and turn on “Developer mode” at the top right.</li>
+        <li>Click “Load unpacked” and choose the unzipped folder, the one that contains <code>manifest.json</code>.</li>
+        <li>Pin the icon: open the puzzle-piece menu and pin See My Trackers.</li>
+      </ol>
+      <a class="download" href="https://github.com/venki0552/see-my-trackers/releases/download/v{{VERSION}}/see-my-trackers-{{VERSION}}-chrome.zip">Download for Chrome (zip)</a>
+    </div>
+
+    <div class="browser" data-browser="edge" id="edge">
+      <p class="yours">This looks like your browser.</p>
+      <h2>Microsoft Edge</h2>
+      <ol>
+        <li>Download the file and unzip it.</li>
+        <li>Open <code>edge://extensions</code> and turn on “Developer mode” in the left panel.</li>
+        <li>Click “Load unpacked” and choose the unzipped folder.</li>
+      </ol>
+      <a class="download" href="https://github.com/venki0552/see-my-trackers/releases/download/v{{VERSION}}/see-my-trackers-{{VERSION}}-edge.zip">Download for Edge (zip)</a>
+    </div>
+
+    <div class="browser" data-browser="firefox" id="firefox">
+      <p class="yours">This looks like your browser.</p>
+      <h2>Firefox</h2>
+      <p>Desktop Firefox, version 140 or newer.</p>
+      <ol>
+        <li>Download the file. You don’t need to unzip it.</li>
+        <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
+        <li>Click “Load Temporary Add-on…” and choose the downloaded file.</li>
+      </ol>
+      <p class="note">Firefox removes temporary add-ons when it restarts, so you repeat step 3 after each restart. A permanent install needs a build signed by Mozilla, which this project does not have yet.</p>
+      <a class="download" href="https://github.com/venki0552/see-my-trackers/releases/download/v{{VERSION}}/see-my-trackers-{{VERSION}}-firefox.zip">Download for Firefox (zip)</a>
+    </div>
+
+    <div class="browser" data-browser="safari" id="safari">
+      <p class="yours">This looks like your browser.</p>
+      <h2>Safari</h2>
+      <p>Not supported. Safari does not let extensions observe network requests, and that is the core of how See My Trackers works.</p>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2>After you install</h2>
+      <p>A welcome page opens and explains the two numbers. Then visit any site with a cookie banner, reject, and look at the toolbar icon. <a href="how-it-works.html">How to read what it shows</a></p>
+      <h3>Updating</h3>
+      <p>A copy installed this way does not update itself. To move to a newer release, download it, replace the folder, and press the reload button for See My Trackers on your browser’s extensions page.</p>
+      <h3>Building it yourself</h3>
+      <p>You can build the same files from the source code with Node.js. The steps are in the <a href="https://github.com/venki0552/see-my-trackers#build-from-source">project README</a>.</p>
+    </div>
+  </div>
+</section>

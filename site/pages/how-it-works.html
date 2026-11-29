@@ -1,0 +1,103 @@
+<!--
+title: How See My Trackers works
+description: How to use the extension, what the red and orange numbers mean, what each finding means, and which cookie banners it can read.
+-->
+<div class="wrap page-head">
+  <div class="prose">
+    <h1>How it works</h1>
+    <p class="lede">Use a site the way you normally would. The extension notes your cookie-banner choice, watches which companies the page contacts, and compares the two.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Using it</h2>
+    <ol class="steps">
+      <li>Visit a website and click “Reject all” or “Necessary only” on its cookie banner.</li>
+      <li>Look at the toolbar icon. A number appears when tracking companies are contacted.</li>
+      <li>Click the icon to see which companies, what each one did, and the findings. “Export report” saves the evidence as a file.</li>
+      <li>If you want it to stop, switch on “Enforce my No” for that site. The dashboard shows the same companies across every site you have visited.</li>
+    </ol>
+    <p class="prose">If a site’s banner is one the extension can’t read, click “I rejected” in the popup so your choice is still recorded.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Reading the number</h2>
+    <dl class="features">
+      <dt><span class="badge red">4</span> Red</dt>
+      <dd>Tracking companies contacted after you rejected. This is the number the extension exists to show.</dd>
+      <dt><span class="badge orange">2</span> Orange</dt>
+      <dd>Tracking companies contacted before any consent choice was recorded, on a site that has a consent banner.</dd>
+      <dt>No number</dt>
+      <dd>Nothing to report on this page yet. Content delivery networks and other services that only serve files are not counted as tracking.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What each finding means</h2>
+    <p class="prose">The popup lists findings in plain words. Each one comes from a numbered rule, shown here so you can look one up.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Rule</th><th>What was observed</th><th>Weight</th></tr></thead>
+        <tbody>
+          <tr><td>R1</td><td>A tracking company received data (a beacon, pixel or collect call) after you rejected.</td><td class="sev-high">High</td></tr>
+          <tr><td>R2</td><td>A tracking company was contacted after you rejected. Each contact shares your IP address and the page you are on.</td><td class="sev-medium">Medium</td></tr>
+          <tr><td>R3</td><td>A tracking cookie was set after you rejected.</td><td class="sev-high">High</td></tr>
+          <tr><td>R4</td><td>A tracking cookie you already had was still sent after you rejected.</td><td class="sev-high">High</td></tr>
+          <tr><td>R5</td><td>A script from another company used browser features often used for fingerprinting (canvas, graphics card, audio, fonts) after you rejected.</td><td class="sev-medium">Medium, an estimate</td></tr>
+          <tr><td>R6</td><td>The same identifier was sent to two or more companies on the page, which may mean they are sharing an ID for you.</td><td class="sev-high">High</td></tr>
+          <tr><td>R7</td><td>The banner recorded “accepted” after you marked “rejected”.</td><td class="sev-high">High</td></tr>
+          <tr><td>R8</td><td>Global Privacy Control was sent, but the site’s own US privacy signal says you did not opt out.</td><td class="sev-medium">Medium</td></tr>
+          <tr><td>R9</td><td>Tracking happened before any consent choice was recorded.</td><td class="sev-medium">Medium</td></tr>
+          <tr><td>R10</td><td>“Consent denied” pings were still sent to Google (Consent Mode) or Microsoft (UET consent mode). These set no advertising cookies but still carry page and device details.</td><td>For information</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose note">On US sites, “rejected” means you opted out of the sale or sharing of your data. US law still allows some processing after that opt-out, and the extension words its findings to match.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Banners it can read</h2>
+    <p class="prose">The extension reads your choice from these consent systems without any action from you. Where a banner stores your choice on the site, it is also picked up on later visits.</p>
+    <ul class="columns">
+      <li>IAB TCF, the European standard</li>
+      <li>IAB GPP and US Privacy</li>
+      <li>OneTrust</li>
+      <li>Cookiebot</li>
+      <li>Didomi</li>
+      <li>Usercentrics</li>
+      <li>Shopify’s consent banner</li>
+      <li>CookieConsent (vanilla-cookieconsent)</li>
+      <li>Klaro</li>
+      <li>tarteaucitron</li>
+      <li>c15t</li>
+      <li>Google Consent Mode</li>
+      <li>Microsoft UET consent mode</li>
+    </ul>
+    <p class="prose note">Consent Mode signals from Google and Microsoft count as your choice only right after you click or press a key, because sites also send them on their own. CookieYes and Complianz are read through Google Consent Mode where the site uses it. c15t and Shopify’s banner have been tested on the project’s test pages but not yet confirmed on a live site.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2>Under the hood</h2>
+      <p>The extension has three parts, and none of them sends anything off your device.</p>
+    </div>
+    <dl class="features">
+      <dt>The observer</dt>
+      <dd>Runs in the background and sees every request a page makes, using the browser’s own request-observing feature, so pages can’t hide requests from it. It matches each address against a tracker database that ships inside the extension, and labels each request as before any choice, after you rejected, after you accepted, or no banner.</dd>
+      <dt>The page probe</dt>
+      <dd>A small script that reads what the consent banner recorded, and notes when a script calls browser features that are often used for fingerprinting. It only observes. It never changes how a page behaves.</dd>
+      <dt>The rules</dt>
+      <dd>Turn requests and receipts into the findings above, each with a weight and a confidence level. This part is plain logic with its own automated tests.</dd>
+    </dl>
+    <p class="prose">The <a href="https://github.com/venki0552/see-my-trackers/blob/main/docs/superpowers/specs/2026-11-24-see-my-trackers-design.md">design document</a> and the full source are public.</p>
+  </div>
+</section>

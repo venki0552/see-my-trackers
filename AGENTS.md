@@ -20,6 +20,7 @@ node tests/e2e/consent-platforms.e2e.mjs           # one fixture site per consen
 node tests/e2e/firefox.e2e.mjs                     # Firefox e2e (uses dist/firefox-test); FIREFOX_BIN
 npx web-ext lint --source-dir dist/firefox --self-hosted   # must report 0 errors / 0 warnings
 npm run package        # release zips
+npm run site           # documentation website → dist/site (preview: python3 -m http.server -d dist/site)
 ```
 
 Regular Google Chrome no longer accepts `--load-extension`; use Chrome for Testing (`npx @puppeteer/browsers install chrome@stable`), Chromium or Edge. The Chromium fixture server listens on port 8080 (override with `SMT_PORT`); the Firefox one needs port 80. CI runs unit tests, typecheck, build and lint, not the e2e suites, so run them locally before a release.
@@ -35,6 +36,7 @@ Regular Google Chrome no longer accepts `--load-extension`; use Chrome for Testi
 | `src/ui/` | Popup, dashboard, onboarding. Vanilla TS + one CSS file. |
 | `scripts/` | `build.mjs` (per-browser manifests), `build-data.mjs` (TrackerDB → `data/trackers.json`), `package.mjs`. |
 | `tests/` | `unit/`, `fixtures/` (fake site + fake TCF CMP + fake trackers), `e2e/`. |
+| `site/` | The documentation website (GitHub Pages): `layout.html`, `pages/*.html`, `assets/`. Built by `scripts/build-site.mjs`, published by `.github/workflows/pages.yml`. No framework, no external resources (its own CSP forbids them). Keep its facts in step with README, LIMITATIONS.md and PRIVACY.md. |
 
 ## Invariants (don't break these)
 1. **No network requests by the extension.** No fetch/XHR to any server, no remote config, no telemetry, no remote code (store policy + privacy promise).

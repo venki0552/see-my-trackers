@@ -1,0 +1,112 @@
+<!--
+title: See My Trackers: see who your browser talks to after you click Reject
+description: A free, open-source browser extension for Chrome, Edge and Firefox. It records your cookie-banner choice and shows which tracking companies the page contacts afterwards, with evidence you can export.
+-->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>See who your browser still talks to after you click “Reject”</h1>
+      <p class="lede">See My Trackers is a free browser extension for Chrome, Edge and Firefox. It records the choice you make on a cookie banner, then shows which tracking companies the page contacts afterwards, by name, with evidence you can keep.</p>
+      <div class="actions">
+        <a class="button" href="install.html">Install the extension</a>
+        <a href="how-it-works.html">How it works</a>
+      </div>
+    </div>
+    <div class="receipt" role="img" aria-label="Example consent receipt. On example-news.com you clicked Reject all at 10:42. After that, four tracking companies were contacted: an advertising company received data three times, an analytics company set a cookie, an ad exchange was sent the same ID as another company, and a video ad platform ran fingerprinting code. One more was contacted before you chose.">
+      <p class="shop">Consent receipt</p>
+      <p class="soft">example-news.com</p>
+      <hr class="cut">
+      <p class="row"><span>You clicked “Reject all”</span><span>10:42:07</span></p>
+      <p class="soft">read from the site’s cookie banner</p>
+      <hr class="cut">
+      <p class="row"><span>Advertising company</span><span>data sent ×3</span></p>
+      <p class="row"><span>Analytics company</span><span>cookie set</span></p>
+      <p class="row"><span>Ad exchange</span><span>same ID shared</span></p>
+      <p class="row"><span>Video ad platform</span><span>fingerprinting</span></p>
+      <hr class="cut">
+      <p class="row total red"><span>Contacted after your “no”</span><span>4</span></p>
+      <p class="row orange"><span>Before you chose</span><span>1</span></p>
+      <hr class="cut">
+      <p class="soft">An example. Yours stays on your device.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2>Why it was built</h2>
+      <p>Cookie banners promise a choice. A 2024 study of about 97,000 websites found that more than 65% of the sites offering an opt-out still collected data after people refused (Bouhoula et al., USENIX Security 2024).</p>
+      <p>You can check this yourself, but it means opening developer tools and reading network logs on every site. See My Trackers does that reading for you. On each site you visit, it lines up what you chose against what the page did next.</p>
+      <p>It was built to give people evidence, not verdicts. It reports what your browser observed: which companies were contacted, when, and what was sent. Whether that breaks a law depends on where you are and on the site, so the judgement stays with you.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <dl class="features">
+      <dt>Records your choice</dt>
+      <dd>A consent receipt: what you chose, when, and on which banner. It reads the common banner systems by itself. On a banner it can’t read, you mark “I rejected” with one click.</dd>
+      <dt>Shows what happened next</dt>
+      <dd>A red number on the toolbar icon is the count of tracking companies contacted after you rejected. An orange number counts those contacted before any choice was recorded.</dd>
+      <dt>Names the companies</dt>
+      <dd>Web addresses are matched to the companies that own them, with their category and country, and what each one did: received data, set or read cookies, shared an ID with another company, or ran fingerprinting code.</dd>
+      <dt>Follows them across sites</dt>
+      <dd>A dashboard shows which companies keep turning up on the sites you visit, and on how many of those sites it was after you said no.</dd>
+      <dt>Gives you evidence</dt>
+      <dd>Export a report for any site as a web page or a data file. Identifiers inside addresses are replaced with hashes before anything is saved.</dd>
+      <dt>Enforces your “no”</dt>
+      <dd>One switch blocks those companies on that site and deletes their cookies. It leaves sign-in and CAPTCHA services alone, so it won’t log you out.</dd>
+      <dt>Sends Global Privacy Control</dt>
+      <dd>The opt-out signal that California and other US states recognize in law. It is on by default and you can turn it off.</dd>
+      <dt>Keeps everything local</dt>
+      <dd>No account, no server, no analytics. The extension makes no network requests of its own, and what it records is deleted after 30 days unless you change that.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What it looks like</h2>
+    <div class="shots">
+      <figure>
+        <img class="popup" src="assets/popup.png" alt="The extension’s popup for one site: a receipt saying you rejected tracking, the numbers 2 after you rejected and 1 before any choice, and a list of what each company did." width="400" height="917">
+        <figcaption>The popup for the site you are on.</figcaption>
+      </figure>
+      <figure>
+        <img class="dashboard" src="assets/dashboard.png" alt="The dashboard: a table of companies with their category, how many sites they appeared on, and on how many it was after you rejected." width="1100" height="700">
+        <figcaption>The dashboard, across every site you have visited. Both pictures were taken on the project’s own test site, which uses made-up tracking requests.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2>What it can’t see</h2>
+      <p>No browser tool sees everything, and this one says so inside the extension too.</p>
+    </div>
+    <ul class="plain">
+      <li>Data a site forwards from its own servers to another company never passes through your browser, so no extension can observe it.</li>
+      <li>Trackers that run under the site’s own address look like part of the site and are not counted.</li>
+      <li>Spotting fingerprinting is an estimate. Some honest uses, such as fraud checks on a sign-in page, look the same.</li>
+    </ul>
+    <p><a href="limits.html">All the limits, and how your data is handled</a></p>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="prose">
+      <h2>Try it on the next banner you meet</h2>
+      <p>It is not on the browser stores yet, so you install it from a download. That takes about a minute.</p>
+      <div class="actions">
+        <a class="button" href="install.html">Install the extension</a>
+        <a href="https://github.com/venki0552/see-my-trackers">Read the source code</a>
+      </div>
+    </div>
+  </div>
+</section>

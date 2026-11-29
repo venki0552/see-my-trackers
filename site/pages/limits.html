@@ -1,0 +1,79 @@
+<!--
+title: Limits and privacy of See My Trackers
+description: What See My Trackers cannot see, how it handles what it records on your device, and how its results were checked.
+-->
+<div class="wrap page-head">
+  <div class="prose">
+    <h1>Limits and privacy</h1>
+    <p class="lede">A tool that reports on trackers should be plain about its own blind spots and about what it does with what it sees.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What it can’t see</h2>
+    <dl class="features">
+      <dt>Server-to-server sharing</dt>
+      <dd>Once a site has your data it can forward it from its own servers, for example through Meta’s Conversions API or server-side Google Tag Manager. That never passes through your browser, so no extension can observe it.</dd>
+      <dt>Trackers disguised as the site</dt>
+      <dd>Some trackers run on the site’s own subdomain and look like part of the site. They are not counted.</dd>
+      <dt>Unknown companies</dt>
+      <dd>Addresses that are not in the tracker database are shown as “unknown third party”, not as trackers.</dd>
+      <dt>Fingerprinting is an estimate</dt>
+      <dd>The extension flags scripts that read canvas, graphics-card or audio details, or list your fonts. Some honest uses, such as fraud checks on sign-in pages or image editors, look the same.</dd>
+      <dt>“Necessary” exceptions</dt>
+      <dd>Some contacts with ad-company addresses may be legitimate: payments, fraud prevention, video players. The extension shows the category and you judge.</dd>
+      <dt>Legitimate interest</dt>
+      <dd>Under the European consent framework, sites may claim “legitimate interest” for some purposes even after you reject. Your receipt shows what the site recorded.</dd>
+      <dt>Other blockers</dt>
+      <dd>uBlock Origin, Brave Shields or Firefox’s tracking protection may block a request first. When the browser reports that, it is shown as a blocked attempt, which still means the site tried.</dd>
+      <dt>Before install, and very early scripts</dt>
+      <dd>Cookies set before you installed the extension, and a few scripts that run before it starts on a page, may be missed.</dd>
+      <dt>Banners it can’t read</dt>
+      <dd>For a custom banner, click “I rejected” in the popup. Consent Mode signals from Google and Microsoft count as your choice only right after you click or press a key, because sites also send them on their own.</dd>
+      <dt>Background workers and other extensions</dt>
+      <dd>Requests made by a site’s background service worker, or by other extensions, are not linked to the page.</dd>
+      <dt>Not legal advice</dt>
+      <dd>Whether something breaks the law depends on where you are, the site and the context. The extension reports what your browser observed.</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2>What it does with what it sees</h2>
+      <p>See My Trackers collects nothing about you and sends nothing anywhere. Everything it records stays in your browser, on your device.</p>
+    </div>
+    <dl class="features">
+      <dt>What it records</dt>
+      <dd>The requests your browser makes to other companies (address, type, time), the names of tracking cookies, your consent choice, and the names of browser features that scripts used. Cookie values are not recorded.</dd>
+      <dt>Identifiers are hashed</dt>
+      <dd>Before anything is saved, the value of every address parameter, and any part of an address that looks like an ID or an email, is replaced with a keyed hash. The key is random for each install and never leaves your device.</dd>
+      <dt>It is deleted</dt>
+      <dd>After 30 days by default. You can change the period, or delete everything at once in Settings.</dd>
+      <dt>What it never does</dt>
+      <dd>No accounts, servers, analytics, crash reports or remote configuration. No network requests of its own. No reading of page content, form fields, passwords or messages.</dd>
+      <dt>What it sends to sites</dt>
+      <dd>Only the Global Privacy Control signal, if you leave it on. It tells sites you opt out of the sale or sharing of your data.</dd>
+      <dt>Why it needs broad access</dt>
+      <dd>It asks for access to all sites because it has to see which companies each page contacts, on whatever site you visit. It observes requests. It blocks them only on sites where you switch on “Enforce my No”.</dd>
+    </dl>
+    <p class="prose"><a href="https://github.com/venki0552/see-my-trackers/blob/main/PRIVACY.md">Full privacy policy</a>, including every permission and why it is needed.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="prose">
+      <h2>How it was checked</h2>
+      <p>The claims above are tested, and the reports are public.</p>
+    </div>
+    <ul class="plain">
+      <li>Automated tests run the extension in Chrome for Testing, Microsoft Edge and Firefox against a test site with made-up trackers, and check the receipt, each finding, blocking, and that no raw identifier appears in an export.</li>
+      <li>On real sites, every company reported after a reject was compared with the browser’s own request log. In the most recent 16-site run in Edge, 32 of 33 reports were confirmed.</li>
+      <li>Two consent systems, c15t and Shopify’s banner, pass on test pages but have not been confirmed on a live site.</li>
+    </ul>
+    <p class="prose">Reports: <a href="https://github.com/venki0552/see-my-trackers/blob/main/docs/validation/2026-11-29-validation-1.1.0.md">release 1.1.0</a>, <a href="https://github.com/venki0552/see-my-trackers/blob/main/docs/validation/2026-11-29-validation-1.0.1.md">release 1.0.1</a>, <a href="https://github.com/venki0552/see-my-trackers/blob/main/docs/validation/2026-11-24-validation.md">release 1.0.0</a>. To report a security problem privately, use the <a href="https://github.com/venki0552/see-my-trackers/security/advisories/new">security form on GitHub</a>.</p>
+  </div>
+</section>
