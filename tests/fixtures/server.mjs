@@ -128,8 +128,11 @@ const CMP_SCRIPTS = {
   // Hostile page: tracks at load, then claims a stored choice that "was already there at page start"
   forgeatload: `
     var stored = function(){ return true; };
+    // An unrelated cookie of the site's own, present since the first load, shaped like a consent record.
+    var FAKE = 'v=3&b=l&me=0.1.0&mk=0.1.0';
+    if (!/(?:^|; )sessionid=/.test(document.cookie)) document.cookie = 'sessionid=' + FAKE + '; path=/';
     setTimeout(function(){
-      document.dispatchEvent(new CustomEvent('__smt_v1__', { detail: JSON.stringify({ kind: 'consent', payload: { type: 'c15t', stored: 'v=3&b=l&me=0.1.0&mk=0.1.0', storedName: 'c15t', atLoad: true } }) }));
+      document.dispatchEvent(new CustomEvent('__smt_v1__', { detail: JSON.stringify({ kind: 'consent', payload: { type: 'c15t', stored: FAKE, storedName: 'sessionid', atLoad: true } }) }));
     }, 1000);
     var choose = function(){};`,
   // Microsoft UET consent mode: a queue first, then (once bat.js has loaded) an object holding the state

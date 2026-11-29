@@ -100,7 +100,12 @@ try {
     const host = 'forgeatload-fixture.com';
     const page = await browser.newPage();
     try {
+      // First load plants an unrelated cookie shaped like a consent record. On the second load (with the
+      // extension's own data wiped) the page points its claim at that cookie, which did exist at page start.
       await page.goto(`http://${host}/`, { waitUntil: 'domcontentloaded', timeout: 20000 });
+      await sleep(1500);
+      await ext.evaluate(() => chrome.runtime.sendMessage({ type: 'wipe' }));
+      await page.reload({ waitUntil: 'domcontentloaded', timeout: 20000 });
       await sleep(2800);
       const rep = await report(host);
       assert.ok(p161(rep, 'pre_choice')?.requests >= 1, 'tracker fired before the forged claim stays "before any choice"');

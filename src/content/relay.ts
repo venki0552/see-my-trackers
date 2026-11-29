@@ -23,16 +23,19 @@ declare const __TEST__: boolean;
   const storageAtLoad: Record<string, string | null> = {};
   if (isTop) for (const key of STORAGE_KEYS) storageAtLoad[key] = readStorage(key);
   /**
-   * True when `name` held a value at document_start and still holds the same one. When the message
-   * quotes the stored value, it must be that value; without a quote only CookieConsent's own cookie
-   * qualifies (its live API reports the choice without the raw value).
+   * Where each platform keeps its choice by default. The name is fixed here per consent type, never
+   * taken from the message, so a page cannot point the check at some unrelated cookie of its own.
+   * (Sites that rename the storage lose only the "already stored at page start" dating.)
    */
-  const unchangedSinceLoad = (name: string, quoted: unknown): boolean => {
+  const STORED_NAME: Record<string, string> = { cookieconsent: 'cc_cookie', klaro: 'klaro', tarteaucitron: 'tarteaucitron', c15t: 'c15t' };
+  /** True when the platform's own storage held `quoted` at document_start and still holds it. */
+  const storedSinceLoad = (type: unknown, quoted: unknown): boolean => {
+    const name = typeof type === 'string' && Object.prototype.hasOwnProperty.call(STORED_NAME, type) ? STORED_NAME[type]! : null;
+    if (name === null || typeof quoted !== 'string' || !quoted) return false;
     const before = cookieIn(cookiesAtLoad, name) ?? storageAtLoad[name] ?? null;
     if (before === null) return false;
     const current = cookieIn(readCookies(), name) ?? (STORAGE_KEYS.includes(name) ? readStorage(name) : null);
-    if (before !== current) return false;
-    return typeof quoted === 'string' ? current.slice(0, 4000) === quoted : name === 'cc_cookie';
+    return before === current && current.slice(0, 4000) === quoted;
   };
 
   let count = 0;
@@ -46,8 +49,7 @@ declare const __TEST__: boolean;
       let payload = msg.payload;
       if (msg.kind === 'consent' && payload && typeof payload === 'object') {
         // "This choice was already stored when the page started" is checked here, never taken from the page.
-        const name = typeof payload.storedName === 'string' && payload.storedName.length <= 60 ? payload.storedName : null;
-        payload = { ...payload, atLoad: name !== null && unchangedSinceLoad(name, payload.stored) };
+        payload = { ...payload, atLoad: storedSinceLoad(payload.type, payload.stored) };
       }
       api.runtime.sendMessage({ type: 'page', kind: msg.kind, payload }).catch?.(() => {});
     } catch { /* ignore */ }

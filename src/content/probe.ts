@@ -179,8 +179,8 @@
    * Read on the normal polling schedule, not at document_start: the page's own library config (which
    * services are required, which need no consent) is needed to read a stored choice correctly.
    * Until that library is there, a stored value is held back for a few seconds rather than reported
-   * in a form that may turn out wrong. `storedName` lets the relay check, in its own world, whether that
-   * value was already there when the page started (a returning visitor's choice).
+   * in a form that may turn out wrong. The raw stored value is sent along (`stored`) so the relay can
+   * check, in its own world, whether it was already there when the page started (a returning visitor).
    */
   const libraryWait = () => { try { return performance.now() < 4000; } catch { return false; } };
   function pollStored() {
@@ -191,10 +191,10 @@
         cmp('cookieconsent');
         const prefs = cc.getUserPreferences() ?? {};
         emitConsent({ type: 'cookieconsent', valid: cc.validConsent() === true, acceptType: String(prefs.acceptType ?? ''),
-          accepted: stringList(prefs.acceptedCategories), rejected: stringList(prefs.rejectedCategories), storedName: 'cc_cookie' });
+          accepted: stringList(prefs.acceptedCategories), rejected: stringList(prefs.rejectedCategories), stored: storedValue('cc_cookie') });
       } else {
         const stored = storedValue('cc_cookie');
-        if (stored) { cmp('cookieconsent'); if (!libraryWait()) emitConsent({ type: 'cookieconsent', stored, storedName: 'cc_cookie' }); }
+        if (stored) { cmp('cookieconsent'); if (!libraryWait()) emitConsent({ type: 'cookieconsent', stored }); }
       }
     } catch { /* ignore */ }
     // Klaro
@@ -213,7 +213,7 @@
       if (w.klaro || stored) cmp('klaro');
       if (stored && (cfg || !libraryWait())) {
         const required = Array.isArray(cfg?.services) ? cfg.services.filter((sv: any) => sv && sv.required === true).map((sv: any) => sv.name) : [];
-        emitConsent({ type: 'klaro', stored, required: stringList(required), storedName: name });
+        emitConsent({ type: 'klaro', stored, required: stringList(required) });
       }
     } catch { /* ignore */ }
     // tarteaucitron
@@ -226,13 +226,13 @@
       if (stored && (tacLoaded || !libraryWait())) {
         const svc = tac?.services;
         const noConsentNeeded = svc && typeof svc === 'object' ? Object.keys(svc).filter((k) => svc[k] && svc[k].needConsent === false) : [];
-        emitConsent({ type: 'tarteaucitron', stored, noConsentNeeded: stringList(noConsentNeeded), storedName: name });
+        emitConsent({ type: 'tarteaucitron', stored, noConsentNeeded: stringList(noConsentNeeded) });
       }
     } catch { /* ignore */ }
     // c15t (bundled into the site's own code, so there is no page global to read)
     try {
       const stored = storedValue('c15t');
-      if (stored) { cmp('c15t'); emitConsent({ type: 'c15t', stored, storedName: 'c15t' }); }
+      if (stored) { cmp('c15t'); emitConsent({ type: 'c15t', stored }); }
     } catch { /* ignore */ }
   }
 
