@@ -3,10 +3,11 @@ import { api, DEFAULT_SETTINGS, IS_FIREFOX, type Msg, type PageMsg, type Setting
 import { siteOf, hostOf, isThirdParty, isWebUrl } from '../core/domain';
 import { TrackerIndex, tierOf, type TrackerData } from '../core/trackers';
 import { normalizeConsent, type RawConsent } from '../core/consent';
-import { phaseAt } from '../core/phase';
+import { phaseAt, receiptTime, interactionApplies } from '../core/phase';
 import { redactUrl, hashValue } from '../core/redact';
-import { isDataSending, idParams, parseGcs, cookieNames, parseSetCookie } from '../core/signals';
+import { isDataSending, idParams, parseGcs, parseUetConsent, cookieNames, parseSetCookie } from '../core/signals';
 import { IdSyncTracker } from '../core/idsync';
+import { eventually } from '../core/retry';
 import { describeCookie, isKnownTrackingCookie, ownerDomain, CONSENT_COOKIES } from '../core/cookies';
 import { buildReport, type SiteReport } from '../core/rules';
 import type { ConsentReceipt, TrackerEvent, TrackerInfo, Phase } from '../core/types';
@@ -164,6 +165,8 @@ async function onBeforeRequest(d: ReqDetails): Promise<void> {
     const g = parseGcs(d.url);
     if (g && !g.ad && !g.analytics) detail.gcmDenied = true;
   }
+  // Microsoft UET consent mode: asc=D marks a ping sent while ad_storage is denied.
+  if (host === 'bat.bing.com' && parseUetConsent(d.url) === 'denied') detail.consentDenied = 'uet';
   const e = makeEvent(t, d.tabId, host, info, { kind: 'request', reqType: d.type, dataSending, urlRedacted: redactUrl(d.url, s.salt), detail }, d.timeStamp);
   record(t, d.tabId, e);
   // ID sync: same identifier value reaching 2+ different organizations on this page.
@@ -250,7 +253,7 @@ api.webNavigation.onCommitted.addListener((d) => {
   const t = tabs.get(d.tabId);
   if (!t || t.url !== d.url) startPage(d.tabId, d.url, d.timeStamp);
 });
-api.tabs.onRemoved.addListener((tabId) => { tabs.delete(tabId); void api.storage.session?.remove(`tab:${tabId}`); });
+api.tabs.onRemoved.addListener((tabId) => { tabs.delete(tabId); lastInteract.delete(tabId); void api.storage.session?.remove(`tab:${tabId}`); });
 
 // First-party tracking cookies written by scripts (e.g. _ga, _fbp on the site's own domain).
 api.cookies.onChanged.addListener((info) => {
@@ -283,7 +286,15 @@ api.runtime.onMessage.addListener((msg: Msg | PageMsg, sender, sendResponse) => 
       handleUi(forTab as Msg).then(sendResponse, (err) => sendResponse({ error: String(err) }));
       return true;
     }
-    void handlePage(msg as PageMsg, sender);
+    // Read synchronously, in arrival order: an interaction reported after this message must not count for it.
+    const tabId = sender.tab?.id;
+    const pageUrl = sender.url ?? '';
+    if ((msg as PageMsg).kind === 'interact') {
+      if (tabId !== undefined && sender.frameId === 0) lastInteract.set(tabId, { ts: Date.now(), url: pageUrl });
+      return false;
+    }
+    const last = tabId !== undefined ? lastInteract.get(tabId) : undefined;
+    void handlePage(msg as PageMsg, sender, interactionApplies(last, Date.now(), pageUrl) ? last!.ts : null);
     return false;
   }
   // UI messages must come from our own extension pages.
@@ -292,7 +303,11 @@ api.runtime.onMessage.addListener((msg: Msg | PageMsg, sender, sendResponse) => 
   return true;
 });
 
-async function handlePage(msg: PageMsg, sender: chrome.runtime.MessageSender): Promise<void> {
+/** Last click or key press reported by each tab's top frame (see interactionApplies). */
+const lastInteract = new Map<number, { ts: number; url: string }>();
+
+/** interactedAt: time of the click or key press that applies to this message, or null. */
+async function handlePage(msg: PageMsg, sender: chrome.runtime.MessageSender, interactedAt: number | null): Promise<void> {
   const tabId = sender.tab?.id;
   if (tabId === undefined || tabId < 0) return;
   const t = await tabState(tabId);
@@ -309,14 +324,19 @@ async function handlePage(msg: PageMsg, sender: chrome.runtime.MessageSender): P
   }
   if (msg.kind === 'consent') {
     if (sender.frameId !== 0) return;
-    const state = normalizeConsent(msg.payload as RawConsent);
+    // `interacted` is decided here, never taken from the page.
+    const state = normalizeConsent({ ...(msg.payload as RawConsent), interacted: interactedAt !== null } as RawConsent);
     if (!state) return;
     t.cmpDetected = true;
     if (!t.cmpNames.includes(state.source)) t.cmpNames.push(state.source);
     void persistTab(tabId);
     if (!state.userActed) return;
     const s = await getSettings();
-    const changed = await store.addReceipt({ ...state, site: t.site, ts: now, gpc: s.gpc });
+    // The choice predates this page when it was already stored at page start, or when the click that
+    // made it came before a reload (banners that reload after a choice and replay it).
+    const atLoad = (msg.payload as { atLoad?: unknown } | null)?.atLoad === true;
+    const beforeReload = interactedAt !== null && interactedAt < t.startedAt;
+    const changed = await store.addReceipt({ ...state, site: t.site, ts: receiptTime(now, t.startedAt, atLoad || beforeReload), gpc: s.gpc });
     if (changed) { t.afterReject.clear(); t.preChoice.clear(); scheduleBadge(tabId); }
     return;
   }
@@ -327,7 +347,9 @@ async function handlePage(msg: PageMsg, sender: chrome.runtime.MessageSender): P
     if (!host || !isThirdParty(host, t.site, idx.ownerOf)) return; // only third-party scripts
     // The page probe runs in the page's world, so a hostile page could forge a report blaming
     // another company. Only accept attributions to script hosts this tab really loaded.
-    if (!t.scriptHosts.has(host)) return;
+    // A fast (cached or local) script can run and report before its own request has been noted
+    // here, so give that request a moment to arrive before dropping the report.
+    if (!(await eventually(() => t.scriptHosts.has(host), [150, 500, 1500]))) return;
     const info = idx.lookup(host);
     record(t, tabId, makeEvent(t, tabId, host, info, { kind: 'fingerprint', detail: { api: String(msg.payload.api).slice(0, 60) } }, now));
   }

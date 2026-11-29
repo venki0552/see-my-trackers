@@ -22,6 +22,28 @@ export function phaseAt(ts: number, receipts: readonly ConsentReceipt[], cmpDete
   return cmpDetected || receipts.length > 0 ? 'pre_choice' : 'no_banner';
 }
 
+/**
+ * Timestamp for a new receipt. A choice that was already stored when the page started (a returning
+ * visitor) was made before this page, so it covers the page from its first request.
+ */
+export function receiptTime(now: number, pageStartedAt: number, foundAtLoad: boolean | undefined): number {
+  return foundAtLoad === true ? Math.min(now, pageStartedAt) : now;
+}
+
+export const INTERACTION_WINDOW_MS = 15000;
+
+/**
+ * Does a recent click or key press make a Consent Mode "update" the user's own choice? It must be
+ * recent and on the same page. "Same page" includes a reload of that page, because many banners
+ * reload after a choice and replay it on the next load; it excludes a link to another page, where
+ * an update the site sends by itself must not look like a choice.
+ */
+export function interactionApplies(last: { ts: number; url: string } | undefined, now: number, pageUrl: string): boolean {
+  if (!last) return false;
+  const bare = (u: string) => u.split('#')[0];
+  return now - last.ts >= 0 && now - last.ts < INTERACTION_WINDOW_MS && bare(last.url) === bare(pageUrl);
+}
+
 /** Latest acted receipt (the user's current state on the site). */
 export function currentReceipt(receipts: readonly ConsentReceipt[]): ConsentReceipt | null {
   let latest: ConsentReceipt | null = null;

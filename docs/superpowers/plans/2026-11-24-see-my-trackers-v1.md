@@ -2,7 +2,7 @@
 
 > **For agentic workers:** execute task by task. Each task = write failing test → implement → test passes → commit. Spec: `docs/superpowers/specs/2026-11-24-see-my-trackers-design.md`.
 
-> **Status (2026-11-29, v1.0.1):** Milestones 0–4 are built and released (one spike check, T0.1, was never verified). Milestone 5 is done except the page-load performance measurement (T5.4). Milestone 6 is done except store submission (T6.4), which the owner has put on hold. Milestone 7 (v2) has not started. Boxes below are ticked only where the work was verified; notes in *italics* say where the build differs from the original plan.
+> **Status (2026-11-29, v1.1.0):** Milestones 0–4 are built and released (one spike check, T0.1, was never verified). Milestone 5 is done except the page-load performance measurement (T5.4). Milestone 6 is done except store submission (T6.4), which the owner has put on hold. Milestone 6b (v1.1, consent coverage) is released. Milestone 7 (v2) has not started. Boxes below are ticked only where the work was verified; notes in *italics* say where the build differs from the original plan.
 
 **Goal:** A local-only MV3 extension for Chrome, Edge and Firefox that records consent receipts and shows which companies were contacted after you rejected, with evidence, an optional Enforce mode and GPC.
 
@@ -76,6 +76,14 @@ see-my-trackers/
 - [ ] **T6.2** Store listings, privacy policy, screenshots in `store/`. *Done: listing text (`store/listing.md`), privacy policy (`PRIVACY.md`), 512 px icon. Open: the 1280×800 store screenshots (`store/screenshots/`) have not been made.*
 - [x] **T6.3** GitHub repo + v1.0.0 release (owner's account; owner approves publishing). *v1.0.1 (security hardening) released 2026-11-29.*
 - [ ] **T6.4** Owner submits to Chrome Web Store, Edge Add-ons, AMO with the prepared files. *On hold (owner decision, 2026-11-29). Until then the extension is installed from a GitHub release.*
+
+## Milestone 6b (v1.1): Consent coverage (released 2026-11-29 as v1.1.0)
+- [x] **T6b.1** Google Consent Mode `update` is the user's choice only after an interaction on the same page, or before a reload of it (`interactionApplies`). *Found by validation: silktide.com and complianz.io gave receipts with no click.*
+- [x] **T6b.2** Stored-choice adapters: CookieConsent (`cc_cookie` + live API), Klaro (cookie or localStorage; config from `klaroConfig`, `data-config` or `klaroApiConfigs`), tarteaucitron (cookie), c15t v3 (compact cookie and JSON record). Unit tests per platform; fixture sites; `tests/e2e/consent-platforms.e2e.mjs`.
+- [x] **T6b.3** Shopify Customer Privacy API (`currentVisitorConsent()`).
+- [x] **T6b.4** Microsoft UET consent mode as a receipt source, and R10 for UET `asc=D` pings.
+- [x] **T6b.5** A returning visitor's stored choice is dated to the page start (`receiptTime`).
+- [ ] **T6b.6** Open: c15t is checked against its published source and a fixture only, with no live site confirmed. Microsoft Clarity's consent signal is not read (no readable state once its script has loaded; it follows Google Consent Mode). CookieYes and Complianz have no adapter of their own; they are read through Google Consent Mode. Osano's old cookieconsent, Fides and Silktide are not read.
 
 ## Milestone 7 (v2): First-party & self-hosted analytics (spec §11)
 - [ ] **T7.1** `core/firstparty.ts`: endpoint signature table + matcher (tests with real captured URLs for PostHog, Matomo, Plausible, Umami, Snowplow, Segment, Rudder, Amplitude, Mixpanel, proxied GA4, sGTM).

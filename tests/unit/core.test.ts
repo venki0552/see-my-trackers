@@ -72,7 +72,7 @@ test('OneTrust, Cookiebot, Didomi, Usercentrics, GCM, GPP normalization', () => 
   assert.equal(normalizeConsent({ type: 'cookiebot', consent: { statistics: true, marketing: false }, hasResponse: true })?.choice, 'partial');
   assert.equal(normalizeConsent({ type: 'didomi', enabled: [], disabled: ['a', 'b'], shouldCollect: false })?.choice, 'rejected');
   assert.equal(normalizeConsent({ type: 'usercentrics', services: [{ status: true, category: 'essential' }, { status: false, category: 'marketing' }], consentRequired: false })?.choice, 'rejected');
-  assert.equal(normalizeConsent({ type: 'gcm', kind: 'update', state: { ad_storage: 'denied', analytics_storage: 'denied' } })?.choice, 'rejected');
+  assert.equal(normalizeConsent({ type: 'gcm', kind: 'update', interacted: true, state: { ad_storage: 'denied', analytics_storage: 'denied' } })?.choice, 'rejected');
   assert.equal(normalizeConsent({ type: 'gcm', kind: 'default', state: { ad_storage: 'denied' } })?.userActed, false);
   assert.equal(normalizeConsent({ type: 'gpp', signalStatus: 'ready', usnat: { SaleOptOut: 1, SharingOptOut: 1, TargetedAdvertisingOptOut: 1 } })?.choice, 'rejected');
   assert.equal(normalizeConsent({ type: 'gpp', signalStatus: 'ready', usnat: { SaleOptOut: 2, SharingOptOut: 2, TargetedAdvertisingOptOut: 0 } })?.choice, 'accepted');

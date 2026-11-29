@@ -1,4 +1,4 @@
-# Store listing: See My Trackers 1.0.1
+# Store listing: See My Trackers 1.1.0
 
 > Status (2026-11-29): not submitted to any store yet. This file is the prepared text for when it is.
 
@@ -17,7 +17,7 @@ Cookie banners ask you to choose. See My Trackers checks what happens after you 
 Independent research on ~100,000 websites found that most sites with an opt-out still collect data after people refuse. Now you can see it for yourself.
 
 WHAT IT SHOWS
-• Your consent receipt: what you chose, when, and on which banner (IAB TCF, GPP, OneTrust, Cookiebot, Didomi, Usercentrics, Google Consent Mode), or mark it yourself with one click.
+• Your consent receipt: what you chose, when, and on which banner (IAB TCF, GPP, OneTrust, Cookiebot, Didomi, Usercentrics, Shopify, CookieConsent, Klaro, tarteaucitron, c15t, Google Consent Mode, Microsoft UET consent mode), or mark it yourself with one click.
 • A red badge with the number of tracking companies contacted AFTER you rejected (orange = before you chose).
 • Which companies, by name, with category and country, and what they did: received data, set or read tracking cookies, shared an ID with another company, or ran fingerprinting code.
 • A cross-site profile: which companies follow you across the sites you visit, and on how many of them after you said no.
@@ -56,7 +56,7 @@ Show users which third-party tracking companies a website contacts relative to t
 
 ## Firefox AMO
 - Data collection: none (`data_collection_permissions: none` in manifest).
-- Source code: upload release/see-my-trackers-1.0.1-source.zip. Build: `npm ci && npm run data && node scripts/build.mjs firefox` (Node 22). Output is unminified.
+- Source code: upload release/see-my-trackers-1.1.0-source.zip. Build: `npm ci && npm run data && node scripts/build.mjs firefox` (Node 22). Output is unminified.
 - License: GPL-3.0-or-later (code); bundled data CC BY-NC-SA 4.0.
 
 ## Assets

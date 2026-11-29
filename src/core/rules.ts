@@ -9,7 +9,9 @@ export interface PhaseStats {
   fingerprint: string[];
   blocked: number;
   idSync: number;
+  /** "consent denied" pings: Google Consent Mode, or Microsoft UET consent mode (see deniedVia) */
   gcmDeniedPings: number;
+  deniedVia?: 'uet';
   firstTs: number;
 }
 
@@ -79,7 +81,8 @@ export function buildReport(
         st.requests++;
         if (e.dataSending) st.dataSending++;
         if (e.detail?.idSync) st.idSync++;
-        if (e.detail?.gcmDenied) st.gcmDeniedPings++;
+        if (e.detail?.gcmDenied || e.detail?.consentDenied) st.gcmDeniedPings++;
+        if (e.detail?.consentDenied === 'uet') st.deniedVia = 'uet';
         if (e.urlRedacted) pushUnique(row.sampleUrls, e.urlRedacted, 5);
         break;
       case 'cookie_set': pushUnique(st.cookiesSet, String(e.detail?.name ?? '?')); break;
@@ -165,7 +168,9 @@ export function deriveFindings(orgs: OrgRow[], receipts: ConsentReceipt[], gpc: 
     }
     if (ar && ar.gcmDeniedPings > 0) {
       out.push({ ...base, rule: 'R10', severity: 'info', confidence: 'high', count: ar.gcmDeniedPings, firstTs: ar.firstTs,
-        text: `Google still received ${ar.gcmDeniedPings} "consent denied" ping(s) (Google Consent Mode). Google says these carry no cookies, but they still send page and device details.` });
+        text: ar.deniedVia === 'uet'
+          ? `Microsoft still received ${ar.gcmDeniedPings} "consent denied" ping(s) (UET consent mode). Microsoft says these set no advertising cookies, but they still send page and device details.`
+          : `Google still received ${ar.gcmDeniedPings} "consent denied" ping(s) (Google Consent Mode). Google says these carry no cookies, but they still send page and device details.` });
     }
   }
 

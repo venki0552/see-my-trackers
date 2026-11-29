@@ -8,6 +8,6 @@
 6. **Legitimate interest.** Under the IAB framework, sites may claim "legitimate interest" for some purposes even after you reject. Your receipt shows what the site recorded.
 7. **Other blockers.** uBlock Origin, Brave Shields or Firefox Tracking Protection may block requests first. When the browser reports it, those show up as "blocked attempts", which still means the site tried.
 8. **Before install, and very early scripts.** Cookies set before you installed the extension, and a few scripts that run before the probe loads, may be missed.
-9. **Consent banners we can't read.** We read the common banner platforms (IAB TCF, GPP, OneTrust, Cookiebot, Didomi, Usercentrics, Google Consent Mode). For custom banners, use "I rejected" in the popup.
+9. **Consent banners we can't read.** We read the common banner platforms (IAB TCF, GPP, OneTrust, Cookiebot, Didomi, Usercentrics, Shopify, CookieConsent, Klaro, tarteaucitron, c15t, Google Consent Mode, Microsoft UET consent mode). For custom banners, use "I rejected" in the popup. Consent Mode signals (Google, Microsoft) count as your choice only right after you click or press a key, because sites also send them on their own.
 10. **Service workers and other extensions.** Requests made by a site's service worker in the background, or by other extensions, are not attributed to the page.
 11. **Not legal advice.** Whether something breaks the law depends on where you are, the site, and the context. We report what your browser observed.

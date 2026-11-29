@@ -1,7 +1,8 @@
 export type Phase = 'pre_choice' | 'after_reject' | 'after_accept' | 'after_partial' | 'no_banner';
 export type Choice = 'rejected' | 'accepted' | 'partial' | 'unknown';
 export type ConsentSource =
-  | 'tcf' | 'gpp' | 'onetrust' | 'cookiebot' | 'didomi' | 'usercentrics' | 'gcm' | 'manual';
+  | 'tcf' | 'gpp' | 'onetrust' | 'cookiebot' | 'didomi' | 'usercentrics' | 'gcm' | 'manual'
+  | 'cookieconsent' | 'klaro' | 'tarteaucitron' | 'c15t' | 'shopify' | 'uet';
 
 export type Category =
   | 'advertising' | 'audio_video_player' | 'consent' | 'customer_interaction' | 'extensions'

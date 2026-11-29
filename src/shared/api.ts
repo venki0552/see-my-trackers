@@ -39,6 +39,7 @@ export type Msg =
 export type PageMsg =
   | { type: 'page'; kind: 'consent'; payload: unknown }
   | { type: 'page'; kind: 'cmp'; payload: { name: string } }
+  | { type: 'page'; kind: 'interact'; payload: unknown }
   | { type: 'page'; kind: 'fingerprint'; payload: { api: string; scriptUrl: string | null } }
   | { type: 'page'; kind: 'cookieWrite'; payload: { name: string; scriptUrl: string | null } };
 

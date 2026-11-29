@@ -95,3 +95,11 @@ export function parseSetCookie(values: string[]): Array<{ name: string; maxAgeSe
   }
   return out;
 }
+
+/** Microsoft UET consent mode: requests to bat.bing.com carry asc=G (ad_storage granted) or asc=D (denied). */
+export function parseUetConsent(url: string): 'granted' | 'denied' | null {
+  let u: URL;
+  try { u = new URL(url); } catch { return null; }
+  const asc = u.searchParams.get('asc');
+  return asc === 'D' ? 'denied' : asc === 'G' ? 'granted' : null;
+}

@@ -138,7 +138,7 @@ Stored in IndexedDB (`events`, `receipts`, `sites`, `settings`). Retention defau
 | R7 | Consent platform reports consent after the user's manual reject | High |
 | R8 | GPC sent, but the site's US Privacy/GPP string doesn't show opt-out | Medium |
 | R9 | Tracking before any choice (pre_choice) | Medium |
-| R10 | Google Consent Mode "denied" pings still sent to Google (cookieless pings): **informational** | Info |
+| R10 | Google Consent Mode "denied" pings still sent to Google, or UET consent mode "denied" pings to Microsoft (cookieless pings): **informational** | Info |
 
 "Tracking category" = `advertising`, `site_analytics`, `social_media`, `pornvertising`. `customer_interaction`, `audio_video_player`, `misc` = "other third parties" (shown, not counted in the red badge). `hosting`, `consent`, `utilities`, `extensions`, first-party = not counted.
 
@@ -181,7 +181,8 @@ Default **on** (toggle in settings): DNR `modifyHeaders` adds `Sec-GPC: 1` to al
 | Version | Scope |
 |---|---|
 | **v1.0** (this build) | Receipts (TCF, GPP, OneTrust, Cookiebot, Didomi, Usercentrics, GCM, manual), request + cookie + fingerprint observation, R1–R10, popup, dashboard with cross-site profile, evidence export (JSON + HTML), Enforce mode, GPC, retention/wipe, onboarding + limitations. Chrome / Edge / Firefox desktop. |
-| v1.1 | Auto-reject banners via `@duckduckgo/autoconsent` (MPL-2.0): precise receipts without clicking. Firefox CNAME uncloaking. |
+| **v1.1** (released 2026-11-29) | Consent coverage: receipts from Shopify's Customer Privacy API, CookieConsent (vanilla-cookieconsent), Klaro, tarteaucitron, c15t and Microsoft UET consent mode; stored choices read on return visits and dated to the page start; Consent Mode `update` counts as the user's choice only after an interaction on that page (or before a reload of it); R10 covers Microsoft UET "consent denied" pings. |
+| next | Auto-reject banners via `@duckduckgo/autoconsent` (MPL-2.0): precise receipts without clicking. Firefox CNAME uncloaking. |
 | v1.2 | Complaint/DSAR templates (GDPR authority, US state attorneys general), localization (DE/FR/ES/IT/NL). |
 | v1.3 | Firefox Android + Edge Android verification, mobile popup layout. |
 | **v2.0** | **First-party & self-hosted analytics detection** (see §11). Lightbeam-style graph view. (Safari: out of scope.) |
