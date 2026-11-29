@@ -1,0 +1,835 @@
+{
+  "when": "2026-11-29T21:36:35.237Z",
+  "browser": "Edg/158.0.4370.45",
+  "results": [
+    {
+      "site": "theguardian.com",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": "signal (no click)",
+      "url": "https://www.theguardian.com/us",
+      "cmp": [
+        "gpp"
+      ],
+      "receipt": "rejected (gpp)",
+      "counts": {
+        "afterRejectTrackingOrgs": 9,
+        "preChoiceTrackingOrgs": 1,
+        "trackingOrgs": 9,
+        "thirdPartyOrgs": 16
+      },
+      "findings": [
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R6"
+      ],
+      "afterRejectOrgs": [
+        "Criteo",
+        "Google",
+        "ID5 Technology",
+        "Intimate Merger",
+        "Lotame",
+        "OpenX Software Ltd.",
+        "PubMatic, Inc.",
+        "RTB House",
+        "Yahoo"
+      ],
+      "verifiedAfterReject": 9,
+      "preChoiceOrgs": [
+        "Google"
+      ],
+      "trackingOrgs": [
+        "Criteo",
+        "Google",
+        "ID5 Technology",
+        "Intimate Merger",
+        "Lotame",
+        "OpenX Software Ltd.",
+        "PubMatic, Inc.",
+        "RTB House",
+        "Yahoo"
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 218
+    },
+    {
+      "site": "bbc.com",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": "signal (no click)",
+      "url": "https://www.bbc.com/",
+      "cmp": [
+        "tcf",
+        "gpp"
+      ],
+      "receipt": "rejected (gpp)",
+      "counts": {
+        "afterRejectTrackingOrgs": 5,
+        "preChoiceTrackingOrgs": 1,
+        "trackingOrgs": 5,
+        "thirdPartyOrgs": 12
+      },
+      "findings": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R6"
+      ],
+      "afterRejectOrgs": [
+        "Cxense",
+        "DoubleVerify",
+        "Google",
+        "Piano Software",
+        "SpeedCurve"
+      ],
+      "verifiedAfterReject": 5,
+      "preChoiceOrgs": [
+        "Piano Software"
+      ],
+      "trackingOrgs": [
+        "Cxense",
+        "DoubleVerify",
+        "Google",
+        "Piano Software",
+        "SpeedCurve"
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 177
+    },
+    {
+      "site": "reuters.com",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://www.reuters.com/",
+      "cmp": [],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 0,
+        "trackingOrgs": 0,
+        "thirdPartyOrgs": 1
+      },
+      "findings": [],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [],
+      "trackingOrgs": [],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 21
+    },
+    {
+      "site": "spiegel.de",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://www.spiegel.de/",
+      "cmp": [
+        "tcf"
+      ],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 1,
+        "trackingOrgs": 1,
+        "thirdPartyOrgs": 2
+      },
+      "findings": [
+        "R9"
+      ],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [
+        "tisoomi"
+      ],
+      "trackingOrgs": [
+        "tisoomi"
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 82
+    },
+    {
+      "site": "lemonde.fr",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://www.lemonde.fr/en/",
+      "cmp": [
+        "tcf"
+      ],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 2,
+        "trackingOrgs": 2,
+        "thirdPartyOrgs": 4
+      },
+      "findings": [],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [
+        "Amplitude",
+        "Magnite"
+      ],
+      "trackingOrgs": [
+        "Amplitude",
+        "Magnite"
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 60
+    },
+    {
+      "site": "cnn.com",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://www.cnn.com/",
+      "cmp": [
+        "onetrust"
+      ],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 4,
+        "trackingOrgs": 4,
+        "thirdPartyOrgs": 13
+      },
+      "findings": [
+        "R9"
+      ],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [
+        "Comcast",
+        "Dynata",
+        "Google",
+        "Integral Ad Science"
+      ],
+      "trackingOrgs": [
+        "Comcast",
+        "Dynata",
+        "Google",
+        "Integral Ad Science"
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 248
+    },
+    {
+      "site": "forbes.com",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://www.forbes.com/",
+      "cmp": [],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 0,
+        "trackingOrgs": 0,
+        "thirdPartyOrgs": 1
+      },
+      "findings": [],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [],
+      "trackingOrgs": [],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 15
+    },
+    {
+      "site": "independent.co.uk",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://www.independent.co.uk/us",
+      "cmp": [
+        "tcf",
+        "gpp",
+        "gcm"
+      ],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 63,
+        "trackingOrgs": 63,
+        "thirdPartyOrgs": 85
+      },
+      "findings": [
+        "R6",
+        "R9"
+      ],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [
+        "33Across",
+        "Adform",
+        "Adobe",
+        "AlmondNet",
+        "Amazon",
+        "Anonymised",
+        "Beeswax",
+        "Bombora",
+        "Captify",
+        "Centro",
+        "ChartBeat",
+        "Cloudflare",
+        "Comcast",
+        "comScore, Inc.",
+        "Conversant",
+        "Crazy Egg",
+        "Criteo",
+        "Deep Intent",
+        "DoubleVerify",
+        "Epsilon",
+        "Equativ",
+        "Eyeota",
+        "Google",
+        "GumGum",
+        "ID5 Technology",
+        "illumin",
+        "Improve Digital",
+        "Index Exchange, Inc.",
+        "Integral Ad Science",
+        "LiveIntent",
+        "LiveRamp",
+        "LoopMe",
+        "Lotame",
+        "Magnite",
+        "Meta",
+        "mfadsrvr.com",
+        "Microsoft",
+        "Mixpanel",
+        "Nexx360",
+        "Nexxen",
+        "OneTag",
+        "OpenX Software Ltd.",
+        "Outbrain",
+        "Ozone",
+        "Permutive",
+        "PubMatic, Inc.",
+        "pubstack",
+        "PulsePoint, Inc.",
+        "Quantcast",
+        "RTB House",
+        "SecuredVisit",
+        "Seedtag Advertising",
+        "Sharethrough, Inc",
+        "Sovrn Holdings Inc",
+        "StackAdapt",
+        "syncingbridge.com",
+        "Taboola",
+        "Temu",
+        "The Trade Desk",
+        "Viant",
+        "Wunderkind",
+        "Yahoo",
+        "Yieldmo, Inc."
+      ],
+      "trackingOrgs": [
+        "33Across",
+        "Adform",
+        "Adobe",
+        "AlmondNet",
+        "Amazon",
+        "Anonymised",
+        "Beeswax",
+        "Bombora",
+        "Captify",
+        "Centro",
+        "ChartBeat",
+        "Cloudflare",
+        "Comcast",
+        "comScore, Inc.",
+        "Conversant",
+        "Crazy Egg",
+        "Criteo",
+        "Deep Intent",
+        "DoubleVerify",
+        "Epsilon",
+        "Equativ",
+        "Eyeota",
+        "Google",
+        "GumGum",
+        "ID5 Technology",
+        "illumin",
+        "Improve Digital",
+        "Index Exchange, Inc.",
+        "Integral Ad Science",
+        "LiveIntent",
+        "LiveRamp",
+        "LoopMe",
+        "Lotame",
+        "Magnite",
+        "Meta",
+        "mfadsrvr.com",
+        "Microsoft",
+        "Mixpanel",
+        "Nexx360",
+        "Nexxen",
+        "OneTag",
+        "OpenX Software Ltd.",
+        "Outbrain",
+        "Ozone",
+        "Permutive",
+        "PubMatic, Inc.",
+        "pubstack",
+        "PulsePoint, Inc.",
+        "Quantcast",
+        "RTB House",
+        "SecuredVisit",
+        "Seedtag Advertising",
+        "Sharethrough, Inc",
+        "Sovrn Holdings Inc",
+        "StackAdapt",
+        "syncingbridge.com",
+        "Taboola",
+        "Temu",
+        "The Trade Desk",
+        "Viant",
+        "Wunderkind",
+        "Yahoo",
+        "Yieldmo, Inc."
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 663
+    },
+    {
+      "site": "dailymail.co.uk",
+      "ok": false,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "error": "Error: no report"
+    },
+    {
+      "site": "weather.com",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://weather.com/",
+      "cmp": [],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 0,
+        "trackingOrgs": 10,
+        "thirdPartyOrgs": 21
+      },
+      "findings": [
+        "R6"
+      ],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [],
+      "trackingOrgs": [
+        "Amazon",
+        "Amplitude",
+        "AppsFlyer",
+        "Assertive Yield",
+        "DoubleVerify",
+        "Google",
+        "Integral Ad Science",
+        "Magnite",
+        "New Relic",
+        "Optable Technologies"
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 433
+    },
+    {
+      "site": "elpais.com",
+      "ok": true,
+      "rejectMethod": "didomi-api",
+      "choiceVia": "click",
+      "url": "https://elpais.com/america/",
+      "cmp": [
+        "tcf",
+        "didomi"
+      ],
+      "receipt": "rejected (didomi)",
+      "counts": {
+        "afterRejectTrackingOrgs": 3,
+        "preChoiceTrackingOrgs": 5,
+        "trackingOrgs": 5,
+        "thirdPartyOrgs": 11
+      },
+      "findings": [
+        "R1",
+        "R9"
+      ],
+      "afterRejectOrgs": [
+        "Adobe",
+        "GfK Group",
+        "Marfeel Solutions"
+      ],
+      "verifiedAfterReject": 3,
+      "preChoiceOrgs": [
+        "Adobe",
+        "comScore, Inc.",
+        "GfK Group",
+        "Google",
+        "Marfeel Solutions"
+      ],
+      "trackingOrgs": [
+        "Adobe",
+        "comScore, Inc.",
+        "GfK Group",
+        "Google",
+        "Marfeel Solutions"
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 148
+    },
+    {
+      "site": "corriere.it",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://www.corriere.it/",
+      "cmp": [
+        "tcf"
+      ],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 17,
+        "trackingOrgs": 17,
+        "thirdPartyOrgs": 34
+      },
+      "findings": [
+        "R6",
+        "R9"
+      ],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [
+        "Adobe",
+        "Amazon",
+        "Anonymised",
+        "AppsFlyer",
+        "ChartBeat",
+        "comScore, Inc.",
+        "Cxense",
+        "Google",
+        "Marfeel Solutions",
+        "Meta",
+        "Microsoft",
+        "Nielsen",
+        "Permutive",
+        "Piano Software",
+        "RCS MediaGroup S.p.A. \u0003",
+        "Taboola",
+        "Tealium"
+      ],
+      "trackingOrgs": [
+        "Adobe",
+        "Amazon",
+        "Anonymised",
+        "AppsFlyer",
+        "ChartBeat",
+        "comScore, Inc.",
+        "Cxense",
+        "Google",
+        "Marfeel Solutions",
+        "Meta",
+        "Microsoft",
+        "Nielsen",
+        "Permutive",
+        "Piano Software",
+        "RCS MediaGroup S.p.A. \u0003",
+        "Taboola",
+        "Tealium"
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 472
+    },
+    {
+      "site": "imdb.com",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://www.imdb.com/",
+      "cmp": [],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 0,
+        "trackingOrgs": 0,
+        "thirdPartyOrgs": 1
+      },
+      "findings": [],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [],
+      "trackingOrgs": [],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 19
+    },
+    {
+      "site": "booking.com",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": null,
+      "url": "https://www.booking.com/?chal_t=1795988136702&force_referer=",
+      "cmp": [
+        "onetrust"
+      ],
+      "receipt": null,
+      "counts": {
+        "afterRejectTrackingOrgs": 0,
+        "preChoiceTrackingOrgs": 1,
+        "trackingOrgs": 1,
+        "thirdPartyOrgs": 3
+      },
+      "findings": [
+        "R9"
+      ],
+      "afterRejectOrgs": [],
+      "verifiedAfterReject": 0,
+      "preChoiceOrgs": [
+        "Google"
+      ],
+      "trackingOrgs": [
+        "Google"
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 250
+    },
+    {
+      "site": "stackoverflow.com",
+      "ok": true,
+      "rejectMethod": "selector:#onetrust-reject-all-handler",
+      "choiceVia": "click",
+      "url": "https://stackoverflow.com/questions",
+      "cmp": [
+        "gpp",
+        "gcm",
+        "onetrust"
+      ],
+      "receipt": "rejected (onetrust)",
+      "counts": {
+        "afterRejectTrackingOrgs": 14,
+        "preChoiceTrackingOrgs": 3,
+        "trackingOrgs": 16,
+        "thirdPartyOrgs": 25
+      },
+      "findings": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R9"
+      ],
+      "afterRejectOrgs": [
+        "Conversant",
+        "Criteo",
+        "DoubleVerify",
+        "Equativ",
+        "Google",
+        "Index Exchange, Inc.",
+        "Kargo",
+        "Magnite",
+        "Media.net",
+        "Microsoft",
+        "OpenX Software Ltd.",
+        "PubMatic, Inc.",
+        "The Trade Desk",
+        "TripleLift, Inc."
+      ],
+      "verifiedAfterReject": 12,
+      "preChoiceOrgs": [
+        "Aditude",
+        "Automattic",
+        "Google"
+      ],
+      "trackingOrgs": [
+        "Aditude",
+        "Automattic",
+        "Conversant",
+        "Criteo",
+        "DoubleVerify",
+        "Equativ",
+        "Google",
+        "Index Exchange, Inc.",
+        "Kargo",
+        "Magnite",
+        "Media.net",
+        "Microsoft",
+        "OpenX Software Ltd.",
+        "PubMatic, Inc.",
+        "The Trade Desk",
+        "TripleLift, Inc."
+      ],
+      "gcmDenied": true,
+      "requestsSeenByPuppeteer": 313
+    },
+    {
+      "site": "nytimes.com",
+      "ok": true,
+      "rejectMethod": null,
+      "rejectMethod2": null,
+      "choiceVia": "signal (no click)",
+      "url": "https://www.nytimes.com/",
+      "cmp": [
+        "gpp"
+      ],
+      "receipt": "rejected (gpp)",
+      "counts": {
+        "afterRejectTrackingOrgs": 13,
+        "preChoiceTrackingOrgs": 12,
+        "trackingOrgs": 15,
+        "thirdPartyOrgs": 20
+      },
+      "findings": [
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R9"
+      ],
+      "afterRejectOrgs": [
+        "Amazon",
+        "ChartBeat",
+        "Criteo",
+        "DoubleVerify",
+        "Google",
+        "Index Exchange, Inc.",
+        "Integral Ad Science",
+        "Magnite",
+        "Media.net",
+        "OpenX Software Ltd.",
+        "PubMatic, Inc.",
+        "TransUnion",
+        "TripleLift, Inc."
+      ],
+      "verifiedAfterReject": 13,
+      "preChoiceOrgs": [
+        "Amazon",
+        "Brand Metrics",
+        "ChartBeat",
+        "Criteo",
+        "Five Media",
+        "Google",
+        "Index Exchange, Inc.",
+        "Magnite",
+        "Media.net",
+        "OpenX Software Ltd.",
+        "PubMatic, Inc.",
+        "TripleLift, Inc."
+      ],
+      "trackingOrgs": [
+        "Amazon",
+        "Brand Metrics",
+        "ChartBeat",
+        "Criteo",
+        "DoubleVerify",
+        "Five Media",
+        "Google",
+        "Index Exchange, Inc.",
+        "Integral Ad Science",
+        "Magnite",
+        "Media.net",
+        "OpenX Software Ltd.",
+        "PubMatic, Inc.",
+        "TransUnion",
+        "TripleLift, Inc."
+      ],
+      "gcmDenied": false,
+      "requestsSeenByPuppeteer": 583
+    }
+  ],
+  "topCompanies": [
+    {
+      "org": "Google",
+      "sites": 11,
+      "afterRejectSites": 5
+    },
+    {
+      "org": "Criteo",
+      "sites": 5,
+      "afterRejectSites": 3
+    },
+    {
+      "org": "DoubleVerify",
+      "sites": 5,
+      "afterRejectSites": 3
+    },
+    {
+      "org": "dv.tech",
+      "sites": 5,
+      "afterRejectSites": 3
+    },
+    {
+      "org": "OpenX Software Ltd.",
+      "sites": 5,
+      "afterRejectSites": 3
+    },
+    {
+      "org": "PubMatic, Inc.",
+      "sites": 5,
+      "afterRejectSites": 3
+    },
+    {
+      "org": "Magnite",
+      "sites": 6,
+      "afterRejectSites": 2
+    },
+    {
+      "org": "Index Exchange, Inc.",
+      "sites": 4,
+      "afterRejectSites": 2
+    },
+    {
+      "org": "TripleLift, Inc.",
+      "sites": 3,
+      "afterRejectSites": 2
+    },
+    {
+      "org": "Media.net",
+      "sites": 2,
+      "afterRejectSites": 2
+    },
+    {
+      "org": "Amazon",
+      "sites": 5,
+      "afterRejectSites": 1
+    },
+    {
+      "org": "Integral Ad Science",
+      "sites": 5,
+      "afterRejectSites": 1
+    },
+    {
+      "org": "Adobe",
+      "sites": 4,
+      "afterRejectSites": 1
+    },
+    {
+      "org": "Microsoft",
+      "sites": 4,
+      "afterRejectSites": 1
+    },
+    {
+      "org": "ChartBeat",
+      "sites": 3,
+      "afterRejectSites": 1
+    }
+  ]
+}

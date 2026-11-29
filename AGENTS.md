@@ -14,11 +14,14 @@ npm test               # unit tests (node:test via tsx) — must stay green
 npm run typecheck      # tsc --noEmit — must stay clean
 npm run build          # dist/{chrome,edge,firefox}
 SMT_TEST=1 node scripts/build.mjs firefox chrome   # test builds with the page→extension test bridge
-node tests/e2e/chrome.e2e.mjs                      # Chromium e2e (fixture site)
-node tests/e2e/firefox.e2e.mjs                     # Firefox e2e (uses dist/firefox-test)
+node tests/e2e/chrome.e2e.mjs                      # Chromium e2e (fixture site); CHROME_BIN = Chrome for Testing, Chromium or Edge
+node tests/e2e/chrome.e2e.mjs dist/edge            # the same test against the Edge package
+node tests/e2e/firefox.e2e.mjs                     # Firefox e2e (uses dist/firefox-test); FIREFOX_BIN
 npx web-ext lint --source-dir dist/firefox --self-hosted   # must report 0 errors / 0 warnings
 npm run package        # release zips
 ```
+
+Regular Google Chrome no longer accepts `--load-extension`; use Chrome for Testing (`npx @puppeteer/browsers install chrome@stable`), Chromium or Edge. The Chromium fixture server listens on port 8080 (override with `SMT_PORT`); the Firefox one needs port 80. CI runs unit tests, typecheck, build and lint, not the e2e suites, so run them locally before a release.
 
 ## Layout
 | Path | What lives there |

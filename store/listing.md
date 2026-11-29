@@ -1,4 +1,6 @@
-# Store listing: See My Trackers 1.0.0
+# Store listing: See My Trackers 1.0.1
+
+> Status (2026-11-29): not submitted to any store yet. This file is the prepared text for when it is.
 
 ## Name
 See My Trackers
@@ -54,10 +56,10 @@ Show users which third-party tracking companies a website contacts relative to t
 
 ## Firefox AMO
 - Data collection: none (`data_collection_permissions: none` in manifest).
-- Source code: upload release/see-my-trackers-1.0.0-source.zip. Build: `npm ci && npm run data && node scripts/build.mjs firefox` (Node 22). Output is unminified.
+- Source code: upload release/see-my-trackers-1.0.1-source.zip. Build: `npm ci && npm run data && node scripts/build.mjs firefox` (Node 22). Output is unminified.
 - License: GPL-3.0-or-later (code); bundled data CC BY-NC-SA 4.0.
 
 ## Assets
 - Icon 128: dist/chrome/icons/icon-128.png · 512: store/icon-512.png
-- Screenshots (1280×800): store/screenshots/
+- Screenshots (1280×800): store/screenshots/ (not made yet; needed before submitting)
 - Privacy policy URL: link to PRIVACY.md in the GitHub repo

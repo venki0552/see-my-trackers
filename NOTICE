@@ -1,0 +1,37 @@
+See My Trackers
+Copyright (C) 2026 Venkata Ambati
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software Foundation,
+either version 3 of the License, or (at your option) any later version. See LICENSE.
+
+Third-party material shipped inside the extension packages
+===========================================================
+
+Checked against package-lock.json for version 1.0.1. Re-check when a dependency
+is added or upgraded.
+
+Bundled code (compiled into the extension scripts by esbuild)
+
+  @iabtechlabtcf/core 1.5.22
+    License: Apache-2.0
+    https://github.com/InteractiveAdvertisingBureau/iabtcf-es
+
+  tldts 7.5.5 and tldts-core 7.5.5
+    License: MIT
+    https://github.com/remusao/tldts
+    Includes the Public Suffix List (Mozilla Public License 2.0),
+    https://publicsuffix.org/
+
+Bundled data
+
+  data/trackers.json
+    Derived from the Ghostery Tracker Database (@ghostery/trackerdb 1.0.975),
+    (c) Ghostery GmbH. https://github.com/ghostery/trackerdb
+    License: CC BY-NC-SA 4.0. See data/LICENSE (shipped as DATA-LICENSE.txt).
+    Packages that include this file may not be used for commercial purposes.
+
+Build and test tools (not shipped in the extension)
+
+  esbuild, TypeScript, tsx, web-ext, puppeteer-core, fake-indexeddb,
+  @types/chrome, @types/node. See package.json and package-lock.json.

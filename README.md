@@ -20,23 +20,23 @@ Cookie banners promise a choice. A 2024 study of ~97,000 websites found that ove
 
 ## Install
 
-> Store listings (Chrome Web Store, Edge Add-ons, Firefox Add-ons) are pending review. Until then, install from a release.
+> See My Trackers is not on the Chrome Web Store, Edge Add-ons or Firefox Add-ons yet. Install it from a release. The file names below use version 1.0.1; newer releases follow the same pattern.
 
 ### Chrome, Brave, Opera, Vivaldi (any Chromium 111+)
-1. Download `see-my-trackers-1.0.0-chrome.zip` from the [latest release](../../releases/latest) and unzip it.
+1. Download `see-my-trackers-1.0.1-chrome.zip` from the [latest release](../../releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the unzipped folder (the one that contains `manifest.json`).
 4. Pin the 👁 icon: puzzle-piece menu → pin **See My Trackers**.
 
 ### Microsoft Edge
-1. Download `see-my-trackers-1.0.0-edge.zip` and unzip it.
+1. Download `see-my-trackers-1.0.1-edge.zip` from the [latest release](../../releases/latest) and unzip it.
 2. Open `edge://extensions` and turn on **Developer mode** (left panel).
 3. Click **Load unpacked** and select the unzipped folder.
 
 ### Firefox 140+ (desktop)
-1. Download `see-my-trackers-1.0.0-firefox.zip`.
+1. Download `see-my-trackers-1.0.1-firefox.zip` from the [latest release](../../releases/latest).
 2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → select the zip (or `manifest.json` inside it).
-3. Temporary add-ons are removed when Firefox restarts. The permanent, signed version will come from Firefox Add-ons.
+3. Temporary add-ons are removed when Firefox restarts. A permanent install needs a signed build, which will come with the Firefox Add-ons listing.
 
 ### Safari
 Not supported. Safari doesn't let MV3 extensions observe network requests, which is the core of how this works.
@@ -69,9 +69,10 @@ On US sites, "rejected" means **opted out of sale/sharing** (GPP / GPC). US law 
 No browser tool can see data that sites forward **server-to-server**. Trackers disguised as the site's own subdomain aren't counted. Fingerprinting detection is heuristic. Results are **observations, not legal verdicts**. Full list: [LIMITATIONS.md](LIMITATIONS.md).
 
 ## Validation
-- Automated end-to-end tests pass in **Chromium 153** and **Firefox 161**: consent receipt, every finding type, GPC header + JS signal, Enforce blocking, no raw IDs in exports.
-- **Real sites (Chrome, macOS):** every company reported after a reject was confirmed in the browser's own network log (6/6). In a 16-site automated run, 49 of 51 were confirmed; the other 2 were cookie-only events with no network request to match.
-- Details: [docs/validation/2026-11-24-validation.md](docs/validation/2026-11-24-validation.md).
+- Automated end-to-end tests pass in **Chrome for Testing 158**, **Microsoft Edge 158** and **Firefox 161**: consent receipt, every finding type, GPC header + JS signal, Enforce blocking, no raw IDs in exports.
+- **Real sites (owner's Chrome, macOS, 1.0.0):** every company reported after a reject was confirmed in the browser's own network log (6/6). In a 16-site automated Chromium run, 49 of 51 were confirmed; the other 2 were cookie-only events with no network request to match.
+- **Real sites (Edge, 1.0.1):** in the same 16-site automated run, 42 of 44 after-reject reports were confirmed by the request log.
+- Details: [1.0.1 report](docs/validation/2026-11-29-validation-1.0.1.md) (all three browsers, Edge real sites) and [1.0.0 report](docs/validation/2026-11-24-validation.md) (Chrome real sites, bugs found and fixed).
 
 ## Build from source
 Requirements: Node 22+, npm.
@@ -85,10 +86,14 @@ npm run package     # → release/*.zip (+ source zip for AMO review)
 ```
 End-to-end tests:
 ```bash
-node tests/e2e/chrome.e2e.mjs                                                  # needs Chrome/Chromium (CHROME_BIN)
+node tests/e2e/chrome.e2e.mjs                                                  # needs Chrome for Testing, Chromium or Edge (CHROME_BIN)
+node tests/e2e/chrome.e2e.mjs dist/edge                                        # same test against the Edge package
 SMT_TEST=1 node scripts/build.mjs firefox && node tests/e2e/firefox.e2e.mjs    # needs Firefox (FIREFOX_BIN)
 node tests/e2e/real-sites.mjs                                                  # real-site run (network)
 ```
+Notes:
+- Regular Google Chrome no longer accepts `--load-extension`, so point `CHROME_BIN` at Chrome for Testing (`npx @puppeteer/browsers install chrome@stable`), Chromium or Microsoft Edge.
+- The Chromium test serves its fixture site on port 8080. If that port is taken, set `SMT_PORT`, for example `SMT_PORT=18080`. The Firefox test uses port 80.
 
 ## How it works
 - **Background** (Chrome service worker / Firefox event page) observes requests with `webRequest` (observation only; pages can't hide from it). It classifies third parties with the bundled tracker database and labels each event by phase: *before any choice*, *after you rejected*, *after you accepted*, *no banner*.

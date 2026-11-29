@@ -1,7 +1,8 @@
 // Real-site validation in Chromium with the built extension.
 // For each site: load → wait → click "Reject" on the consent banner (several strategies) → wait → read the extension's report.
 // Ground truth: puppeteer's own request log; every org the extension reports "after reject" must have
-// at least one request to one of its hosts after the reject click (precision check).
+// at least one request to one of its hosts after the user's choice (precision check). The choice time is
+// the reject click, or, when the site recorded an opt-out with no click (GPC → GPP), the receipt time.
 import puppeteer from 'puppeteer-core';
 import { resolve } from 'node:path';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -21,7 +22,7 @@ const REJECT_SELECTORS = [
   'button[title="Reject all"]', 'button[title="Reject All"]', 'button[aria-label="Reject all"]',
   '#truste-consent-required', '.truste-button2', 'button.sp_choice_type_13', 'button.sp_choice_type_REJECT_ALL',
 ];
-const REJECT_TEXT = /^(reject all|reject|decline all|decline|deny all|deny|refuse all|i do not accept|only necessary|necessary only|use necessary cookies only|reject optional cookies|alle ablehnen|ablehnen|tout refuser|refuser|continuer sans accepter|rechazar todo|rechazar|rifiuta tutto|rifiuta|weigeren|alles weigeren|nur notwendige)$/i;
+const REJECT_TEXT = /^(reject all cookies|reject all|reject|decline all|decline|deny all|deny|refuse all|i do not accept|only necessary|necessary only|use necessary cookies only|reject optional cookies|alle ablehnen|ablehnen|tout refuser|refuser|continuer sans accepter|rechazar todo|rechazar|rifiuta tutto|rifiuta|weigeren|alles weigeren|nur notwendige)$/i;
 
 async function tryReject(page) {
   // JS APIs first (most reliable, no clicking)
@@ -91,8 +92,11 @@ try {
       const rep = await ext.evaluate((id) => chrome.runtime.sendMessage({ type: 'getTabReport', tabId: id }), tabId);
       if (!rep) throw new Error('no report');
       const after = rep.orgs.filter((o) => o.tier === 'tracking' && o.phases.after_reject && (o.phases.after_reject.requests || o.phases.after_reject.cookiesSet.length || o.phases.after_reject.cookiesSent.length));
-      // precision: each after-reject org must have a request to one of its hosts after the reject click (by our ground-truth log)
-      const verified = after.filter((o) => reqLog.some((r) => r.t >= rejectAt - 500 && o.hosts.some((h) => { try { const hn = new URL(r.url).hostname; return hn === h || hn.endsWith('.' + h); } catch { return false; } })));
+      // precision: each after-reject org must have a request to one of its hosts after the choice (by our ground-truth log)
+      const clicked = row.rejectMethod || row.rejectMethod2;
+      const choiceAt = clicked ? rejectAt : Math.min(rejectAt, rep.receipt?.ts ?? rejectAt);
+      row.choiceVia = clicked ? 'click' : rep.receipt ? 'signal (no click)' : null;
+      const verified = after.filter((o) => reqLog.some((r) => r.t >= choiceAt - 500 && o.hosts.some((h) => { try { const hn = new URL(r.url).hostname; return hn === h || hn.endsWith('.' + h); } catch { return false; } })));
       Object.assign(row, {
         ok: true, url: page.url(), cmp: rep.cmpNames, receipt: rep.receipt ? `${rep.receipt.choice} (${rep.receipt.source})` : null,
         counts: rep.counts, findings: [...new Set(rep.findings.map((f) => f.rule))].sort(),

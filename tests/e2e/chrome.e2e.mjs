@@ -7,7 +7,8 @@ import { startServer } from '../fixtures/server.mjs';
 
 const EXT = resolve(process.argv[2] ?? 'dist/chrome');
 const CHROME = process.env.CHROME_BIN ?? '/usr/bin/google-chrome';
-const { srv, hits } = await startServer(8080);
+const PORT = Number(process.env.SMT_PORT ?? 8080); // override when 8080 is taken (e.g. by Docker)
+const { srv, hits } = await startServer(PORT);
 mkdirSync('tests/e2e/out', { recursive: true });
 
 const browser = await puppeteer.launch({
@@ -15,7 +16,7 @@ const browser = await puppeteer.launch({
   headless: true,
   args: [
     `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`,
-    '--host-resolver-rules=MAP news-fixture.com 127.0.0.1:8080, MAP p161.net 127.0.0.1:8080, MAP mmtro.com 127.0.0.1:8080, MAP creative-serving.com 127.0.0.1:8080, MAP cdnjs.cloudflare.com 127.0.0.1:8080',
+    `--host-resolver-rules=${['news-fixture.com', 'p161.net', 'mmtro.com', 'creative-serving.com', 'cdnjs.cloudflare.com'].map((h) => `MAP ${h} 127.0.0.1:${PORT}`).join(', ')}`,
     '--no-sandbox', '--no-first-run', '--no-proxy-server', '--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable',
   ],
 });
